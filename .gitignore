@@ -10,3 +10,5 @@ dist
 # promo build scratch
 promo/clips/
 promo/frames/
+__pycache__/
+*.pyc
