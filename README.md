@@ -52,3 +52,29 @@ Tables: `students`, `dpp_sets`, `practice_sets`, `mock_tests`, `mock_subject_sco
 
 The repo includes `vercel.json` for SPA rewrites. Import the repo in Vercel, add the two
 `VITE_*` environment variables, and deploy. Build command: `npm run build`. Output: `dist`.
+
+One-click import: <https://vercel.com/new/clone?repository-url=https://github.com/aadithere/sankalpprep-dashboard>
+
+## Supabase
+
+- Project: `sankalpprep` (ref `tfsimdrtvknxplfpvary`, region `ap-south-1`)
+- URL: `https://tfsimdrtvknxplfpvary.supabase.co`
+- Client key: set `VITE_SUPABASE_ANON_KEY` from Project Settings → API keys (publishable key)
+
+## Promo videos
+
+Ready-to-post videos in `promo/` (silent, no audio track):
+
+| File | Size | Length | Use |
+| --- | --- | --- | --- |
+| `sankalpprep-promo-portrait.mp4` | 1080×1920 | 18.8 s | Instagram Reels, YouTube Shorts |
+| `sankalpprep-promo-landscape.mp4` | 1920×1080 | 18.8 s | YouTube, X, LinkedIn |
+| `sankalpprep-promo-square.mp4` | 1080×1080 | 13.8 s | Feed teaser |
+
+Poster frames: `promo/poster-portrait.jpg`, `promo/poster-landscape.jpg`, `promo/poster-square.jpg`.
+
+Rebuild them from the real dashboard screenshots in `promo/raw/`:
+
+```bash
+python promo/make_promo.py   # needs Python 3, Pillow and ffmpeg
+```
