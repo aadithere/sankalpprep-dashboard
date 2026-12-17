@@ -195,6 +195,26 @@ h4 {
   padding-right: 34px;
 }
 
+/* ---------- theme switch: circular ink reveal from the toggle button ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Freeze colour transitions during the view transition so the new snapshot
+   already has the final theme colours inside the expanding circle. */
+html:active-view-transition *,
+html:active-view-transition *::before,
+html:active-view-transition *::after {
+  transition: none !important;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 /* ---------- skeleton loading ---------- */
 .pp-skeleton {
   position: relative;
