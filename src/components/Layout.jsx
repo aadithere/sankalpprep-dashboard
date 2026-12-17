@@ -1,0 +1,280 @@
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Bell,
+  BookOpen,
+  Bookmark,
+  Check,
+  ChevronRight,
+  Compass,
+  MessageCircle,
+  Moon,
+  Search,
+  Sun,
+  TrendingUp,
+  UserRound
+} from 'lucide-react';
+import { useData } from '../dataContext';
+import { useTheme } from '../theme';
+import CountUp from './CountUp';
+import PageSkeleton from './Skeleton';
+import { ProgressBar } from './ui';
+
+const NAV = [
+  { to: '/study', label: 'Study', icon: BookOpen },
+  { to: '/progress', label: 'Progress', icon: TrendingUp },
+  { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/doubts', label: 'Doubts', icon: MessageCircle },
+  { to: '/profile', label: 'Profile', icon: UserRound }
+];
+
+const TITLES = {
+  '/study': 'Study',
+  '/progress': 'Progress',
+  '/explore': 'Explore',
+  '/doubts': 'Doubts',
+  '/profile': 'Profile',
+  '/test-history': 'Test History',
+  '/review': 'Question Review'
+};
+
+const NOTIFICATIONS = [
+  { title: 'NEET Grand Test 04 starts at 6 PM', meta: 'Live today', dot: 'bg-primary' },
+  { title: 'Dr. Meera Nair replied to your doubt', meta: 'Ray optics · 2 h ago', dot: 'bg-tertiary' },
+  { title: 'Mock Test 09 result is out — 540/720', meta: 'Sunday, 13 Dec', dot: 'bg-secondary' }
+];
+
+const SAVED = [
+  { title: 'Electrostatics Potential and Capacitance', meta: 'Question · Physics', to: '/review' },
+  { title: 'Rotational Motion Numericals', meta: 'Practice set · Physics', to: '/explore' },
+  { title: 'AIIMS Previous Year Paper 2025', meta: 'High yield · NEET', to: '/study' }
+];
+
+function daysToNeet() {
+  const target = new Date('2027-05-02T00:00:00');
+  const diff = Math.ceil((target - new Date()) / 86400000);
+  return Math.max(0, diff);
+}
+
+function Sidebar() {
+  const { data } = useData();
+  const { student } = data;
+  return (
+    <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col border-r border-line bg-surface px-4 py-5 lg:flex">
+      <div className="flex items-center gap-3 px-2">
+        <span className="relative grid h-10 w-10 place-items-center rounded-[14px] bg-primary font-display text-[21px] font-extrabold text-on-primary">
+          S
+          <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-surface bg-secondary" />
+        </span>
+        <div>
+          <p className="font-display text-[19px] font-bold leading-none tracking-tight text-ink">SankalpPrep</p>
+          <p className="mt-1 text-[11.5px] font-medium text-ink-3">NEET · JEE 2027</p>
+        </div>
+      </div>
+
+      <p className="pp-eyebrow mb-2 mt-9 px-2">Workspace</p>
+      <nav className="flex flex-col gap-1">
+        {NAV.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `pp-focus group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[14px] transition-colors ${
+                isActive
+                  ? 'bg-primary-soft font-semibold text-on-primary-soft'
+                  : 'font-medium text-ink-2 hover:bg-surface-2 hover:text-ink'
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <Icon size={18} strokeWidth={isActive ? 2.3 : 1.9} />
+                <span>{label}</span>
+                {isActive && <ChevronRight size={15} className="ml-auto opacity-70" />}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="flex-1" />
+
+      <div className="rounded-[20px] border border-line-2 bg-surface-2 p-4">
+        <p className="pp-eyebrow">Target · AIIMS Delhi</p>
+        <p className="mt-2 flex items-baseline gap-1.5">
+          <CountUp value={daysToNeet()} className="pp-display-num text-[34px] font-bold text-ink" />
+          <span className="text-[12px] font-medium text-ink-2">days to NEET 2027</span>
+        </p>
+        <div className="mt-4">
+          <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-ink-2">
+            <span>Syllabus done</span>
+            <span className="font-bold text-ink">74%</span>
+          </div>
+          <ProgressBar value={74} />
+        </div>
+        <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[12px] text-ink-2">
+          <Check size={14} className="text-success" />
+          Mentor assigned · Dr. Meera Nair
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function Topbar({ theme, toggleTheme }) {
+  const { data } = useData();
+  const { student } = data;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [q, setQ] = useState('');
+  const [panel, setPanel] = useState(null);
+  const panelRef = useRef(null);
+  const title = TITLES[location.pathname] || 'Dashboard';
+
+  useEffect(() => {
+    const onDown = e => {
+      if (panelRef.current && !panelRef.current.contains(e.target)) setPanel(null);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, []);
+
+  useEffect(() => {
+    setPanel(null);
+  }, [location.pathname]);
+
+  const submit = e => {
+    e.preventDefault();
+    const query = q.trim();
+    navigate(query ? `/explore?q=${encodeURIComponent(query)}` : '/explore');
+    setQ('');
+  };
+
+  const iconBtn =
+    'pp-focus relative grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink-2 transition-colors hover:border-primary hover:text-primary';
+
+  return (
+    <header
+      className="sticky top-0 z-30 flex h-[68px] items-center gap-4 border-b border-line px-8 backdrop-blur-xl"
+      style={{ background: 'color-mix(in srgb, var(--bg) 80%, transparent)' }}
+    >
+      <div className="mr-auto flex min-w-0 items-center gap-2 text-[13.5px]">
+        <span className="hidden text-ink-3 sm:inline">SankalpPrep</span>
+        <ChevronRight size={14} className="hidden text-ink-3 sm:inline" />
+        <span className="truncate font-semibold text-ink">{title}</span>
+      </div>
+
+      <form onSubmit={submit} className="relative hidden md:block">
+        <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
+        <input
+          value={q}
+          onChange={e => setQ(e.target.value)}
+          placeholder="Search questions, tests, videos…"
+          aria-label="Search"
+          className="pp-focus h-10 w-[240px] rounded-full border border-line bg-surface pl-10 pr-4 text-[13.5px] text-ink placeholder:text-ink-3 xl:w-[320px]"
+        />
+      </form>
+
+      <div className="relative flex items-center gap-2.5" ref={panelRef}>
+        <button
+          type="button"
+          aria-label="Notifications"
+          aria-expanded={panel === 'notifications'}
+          onClick={() => setPanel(p => (p === 'notifications' ? null : 'notifications'))}
+          className={iconBtn}
+        >
+          <Bell size={17} />
+          <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-secondary ring-2 ring-surface" />
+        </button>
+        <button
+          type="button"
+          aria-label="Saved items"
+          aria-expanded={panel === 'saved'}
+          onClick={() => setPanel(p => (p === 'saved' ? null : 'saved'))}
+          className={iconBtn}
+        >
+          <Bookmark size={17} />
+        </button>
+        <button type="button" aria-label="Toggle theme" onClick={toggleTheme} className={iconBtn}>
+          {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+        </button>
+
+        {panel === 'notifications' && (
+          <div className="pp-card absolute right-0 top-[52px] z-50 w-[330px] p-2">
+            <p className="px-3 pb-1 pt-2 text-[12px] font-bold text-ink">Notifications</p>
+            {NOTIFICATIONS.map(n => (
+              <div key={n.title} className="flex gap-3 rounded-2xl px-3 py-2.5 hover:bg-surface-2">
+                <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.dot}`} />
+                <div>
+                  <p className="text-[13px] font-medium leading-snug text-ink">{n.title}</p>
+                  <p className="mt-0.5 text-[11.5px] text-ink-3">{n.meta}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {panel === 'saved' && (
+          <div className="pp-card absolute right-0 top-[52px] z-50 w-[330px] p-2">
+            <p className="px-3 pb-1 pt-2 text-[12px] font-bold text-ink">Saved</p>
+            {SAVED.map(s => (
+              <button
+                key={s.title}
+                type="button"
+                onClick={() => {
+                  setPanel(null);
+                  navigate(s.to);
+                }}
+                className="block w-full rounded-2xl px-3 py-2.5 text-left hover:bg-surface-2"
+              >
+                <p className="text-[13px] font-medium leading-snug text-ink">{s.title}</p>
+                <p className="mt-0.5 text-[11.5px] text-ink-3">{s.meta}</p>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="ml-1 hidden items-center gap-2.5 border-l border-line pl-4 xl:flex">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-[12.5px] font-bold text-on-primary-soft">
+            {student.initials}
+          </span>
+          <div className="leading-tight">
+            <p className="text-[13px] font-semibold text-ink">{student.name}</p>
+            <p className="text-[11px] text-ink-3">NEET · JEE 2027</p>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default function Layout() {
+  const { theme, toggleTheme } = useTheme();
+  const { loading: dataLoading } = useData();
+  const location = useLocation();
+  const [routeLoading, setRouteLoading] = useState(true);
+
+  useEffect(() => {
+    setRouteLoading(true);
+    const timer = setTimeout(() => setRouteLoading(false), 650);
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
+  const loading = dataLoading || routeLoading;
+
+  return (
+    <div className="flex min-h-screen">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Topbar theme={theme} toggleTheme={toggleTheme} />
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-6 py-8 md:px-10">
+          {loading ? <PageSkeleton path={location.pathname} /> : <Outlet />}
+        </main>
+        <footer className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pb-6 text-[12px] text-ink-3 md:px-10">
+          <span>SankalpPrep · Built for NEET &amp; JEE 2027 aspirants</span>
+          <span>Demo data · v1.0</span>
+        </footer>
+      </div>
+    </div>
+  );
+}
