@@ -138,6 +138,13 @@ export default function Foundation() {
               </a>
               <button
                 type="button"
+                onClick={() => navigate('/tests')}
+                className="pp-focus inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/20"
+              >
+                <ListChecks size={15} /> Take the real paper test
+              </button>
+              <button
+                type="button"
                 onClick={() => navigate('/quiz')}
                 className="pp-focus inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/20"
               >

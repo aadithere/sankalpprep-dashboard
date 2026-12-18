@@ -1049,3 +1049,160 @@ html:active-view-transition *::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Test Centre ---------- */
+.pp-test-hero {
+  background: linear-gradient(118deg, #0f2f6b 0%, #1d5bbf 46%, #0f9aa8 100%);
+  box-shadow: 0 24px 50px -28px rgba(15, 47, 107, 0.65);
+}
+.pp-test-orb {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(2px);
+}
+.pp-test-orb-a {
+  right: -70px;
+  top: -90px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 68%);
+}
+.pp-test-orb-b {
+  right: 120px;
+  bottom: -140px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 214, 102, 0.32), rgba(255, 214, 102, 0) 70%);
+}
+.pp-test-chip {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 11px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pp-test-tilt {
+  width: 100%;
+}
+.pp-test-face {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  overflow: hidden;
+}
+.pp-test-face-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -80px;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(6px);
+}
+.pp-test-face-glow-blue {
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 26%, transparent), transparent 68%);
+}
+.pp-test-face-glow-violet {
+  background: radial-gradient(circle, color-mix(in srgb, var(--tertiary) 28%, transparent), transparent 68%);
+}
+.pp-test-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+.pp-test-option:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface));
+}
+.pp-test-option.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.pp-test-palette {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.pp-test-palette:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.pp-test-palette.is-answered {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.pp-test-palette.is-current {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+}
+.pp-test-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-family: inherit;
+}
+.pp-test-textarea::placeholder {
+  color: var(--ink-3);
+}
+.pp-test-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.pp-test-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.pp-test-scan-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}

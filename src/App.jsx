@@ -16,6 +16,7 @@ import TestHistory from './pages/TestHistory';
 import QuestionReview from './pages/QuestionReview';
 import Foundation from './pages/Foundation';
 import Quiz from './pages/Quiz';
+import Tests from './pages/Tests';
 import Leaderboard from './pages/Leaderboard';
 import Login from './pages/Login';
 import Onboarding from './pages/Onboarding';
@@ -118,6 +119,7 @@ export default function App() {
                   <Route path="/study" element={<Study />} />
                   <Route path="/foundation" element={<Foundation />} />
                   <Route path="/quiz" element={<Quiz />} />
+                  <Route path="/tests" element={<Tests />} />
                   <Route path="/leaderboard" element={<Leaderboard />} />
                   <Route path="/progress" element={<Progress />} />
                   <Route path="/explore" element={<Explore />} />
