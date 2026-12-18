@@ -96,6 +96,20 @@ JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ANDROID_HOME="$LOCALAPPD
 both as workflow artifacts. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository secrets
 to bake the Supabase connection into the app builds.
 
+## Accounts, XP and AI
+
+- **Login**: Supabase email + password (`/login`). Profiles are stored in `public.profiles`, one row per user, with row level security (read all for the leaderboard, insert/update own only). Migration: `supabase/migrations/20261218000001_profiles_xp.sql`.
+- **Profile sync**: name, track, session, subjects, daily minutes, level, plan, XP, ID card photo and card colour save to `profiles` and load back after sign in.
+- **Onboarding**: let's-go → name → track (Class 10 Boards includes AI 417 as a subject) → session → subjects → daily minutes → level → AI plan. Session sets the exam countdown from the announced date:
+  - CBSE Class 10 2027: 16 Feb – 9 Mar 2027
+  - CBSE Class 12 2027: 16 Feb – 9 Apr 2027
+  - JEE Main 2027: Session 1 from 20 Jan 2027
+  - NEET 2027 and next-year sessions: shown as "Date not announced" with expected month
+- **ID card**: shown inside Profile (not only in the modal). It flips to a back side with roll number, session, subjects, XP and email. Students can upload their own photo and pick one of five card colours.
+- **Repeat questions + quiz**: `/quiz` builds 6 questions from AI 417 repeat topics. With an AI key, an open-source model (OpenRouter) writes fresh questions; without a key, the built-in bank is used. `/foundation` has an AI analysis button for the repeat radar.
+- **XP + leaderboard**: +50 XP for finishing onboarding, +15 to +30 XP for plan tasks, +10 XP per correct quiz answer, +15 XP quiz bonus. `/leaderboard` combines real profiles with seeded demo peers.
+- **AI provider**: default is OpenRouter (`VITE_AI_PROVIDER=openrouter`, model `meta-llama/llama-3.3-70b-instruct:free`). Students can also paste a key in Profile → AI settings (OpenRouter, OpenAI-compatible or Gemini).
+
 ## Supabase
 
 - Project: `sankalpprep` (ref `tfsimdrtvknxplfpvary`, region `ap-south-1`)

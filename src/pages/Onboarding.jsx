@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
+  CalendarDays,
   Check,
   Clock,
   Flame,
@@ -17,26 +18,19 @@ import Mascot from '../components/Mascot';
 import { usePrefs } from '../prefs';
 import { aiChat, hasKey, parseJsonLoose } from '../lib/ai';
 import { buildLocalPlan, repeatRadar } from '../lib/foundationData';
+import { SESSIONS, getExamInfo } from '../lib/exams';
 
 const TRACKS = [
   {
-    id: 'ai417',
-    title: 'Class 10 AI 417',
-    sub: 'CBSE Artificial Intelligence · 50 marks',
-    icon: Brain,
-    color: '#7c5cff',
-    subjects: ['AI 417', 'Mathematics', 'Science', 'English', 'Social Science']
-  },
-  {
-    id: 'foundation10',
-    title: 'Class 10 Foundation',
-    sub: 'CBSE Maths, Science, English, SST',
+    id: 'cbse10',
+    title: 'Class 10 Boards',
+    sub: 'CBSE Maths, Science, English, SST + AI 417',
     icon: BookOpen,
     color: '#2966ff',
     subjects: ['Mathematics', 'Science', 'English', 'Social Science', 'Hindi', 'AI 417']
   },
   {
-    id: 'boards12',
+    id: 'cbse12',
     title: 'Class 12 Boards',
     sub: 'CBSE 2027 board exams',
     icon: GraduationCap,
@@ -45,7 +39,7 @@ const TRACKS = [
   },
   {
     id: 'neet',
-    title: 'NEET 2027',
+    title: 'NEET',
     sub: 'Medical entrance · 720 marks',
     icon: Target,
     color: '#217b44',
@@ -53,7 +47,7 @@ const TRACKS = [
   },
   {
     id: 'jee',
-    title: 'JEE 2027',
+    title: 'JEE',
     sub: 'Engineering entrance · Main + Advanced',
     icon: Zap,
     color: '#ff8c67',
@@ -75,23 +69,24 @@ const LEVELS = [
 ];
 
 const GEN_LINES = [
-  'Reading your goal and subjects…',
+  'Reading your goal, session and subjects…',
   'Picking free CBSE sample papers by Sankalp AI…',
   'Checking last 5 years for repeat questions…',
   'Building your daily plan…'
 ];
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 8; // 0 welcome, 1 name, 2 track, 3 session, 4 subjects, 5 minutes, 6 level, 7 plan
 
 export default function Onboarding() {
   const navigate = useNavigate();
   const { prefs, completeOnboarding } = usePrefs();
 
   const [step, setStep] = useState(0);
-  const [name, setName] = useState('');
-  const [trackId, setTrackId] = useState('');
-  const [picked, setPicked] = useState([]);
-  const [minutes, setMinutes] = useState(20);
+  const [name, setName] = useState(prefs.name || '');
+  const [trackId, setTrackId] = useState(prefs.trackId || '');
+  const [session, setSession] = useState(prefs.session || '');
+  const [picked, setPicked] = useState(prefs.subjects?.length ? prefs.subjects : []);
+  const [minutes, setMinutes] = useState(prefs.minutes || 20);
   const [level, setLevel] = useState('');
   const [phase, setPhase] = useState('idle');
   const [genIndex, setGenIndex] = useState(0);
@@ -110,19 +105,23 @@ export default function Onboarding() {
   }, []);
 
   const track = TRACKS.find(t => t.id === trackId);
+  const sessionOptions = trackId ? SESSIONS[trackId] || [] : [];
+  const examInfo = trackId ? getExamInfo(trackId, session || SESSIONS[trackId][0].id) : null;
 
   const chooseTrack = t => {
     setTrackId(t.id);
-    setPicked(t.subjects.includes('AI 417') && t.id === 'ai417' ? t.subjects : t.subjects.slice(0, 4));
-    if (t.id === 'ai417') setPicked(t.subjects);
+    const firstSession = SESSIONS[t.id][0].id;
+    setSession(firstSession);
+    if (t.id === 'cbse10') setPicked(['Mathematics', 'Science', 'English', 'Social Science', 'AI 417']);
+    else setPicked(t.subjects.slice(0, 4));
   };
 
   const toggleSubject = s => {
     setPicked(prev => (prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]));
   };
 
-  const startPlan = async () => {
-    setStep(5);
+  const startPlan = () => {
+    setStep(TOTAL_STEPS - 1);
     setPhase('gen');
     setGenIndex(0);
     setPlan(null);
@@ -149,7 +148,7 @@ export default function Onboarding() {
               'You are Sankalp AI, a friendly study coach for Indian CBSE students. Reply with JSON only. No markdown.',
             json: true,
             maxTokens: 700,
-            prompt: `Make a short daily study plan. Return JSON: {"title":string,"summary":string,"dailyMinutes":number,"xp":number,"steps":[{"id":string,"title":string,"subject":string,"minutes":number,"xp":number}],"why":[string]}. Student name: ${name || 'Student'}. Track: ${trackObj?.title}. Subjects: ${picked.join(', ')}. Daily minutes: ${minutes}. Level: ${levelObj?.label}. Give exactly 4 steps. If the track is Class 10, name CBSE sample papers and repeat topics like AI Project Cycle and Evaluation. Keep sentences short.`
+            prompt: `Make a short daily study plan. Return JSON: {"title":string,"summary":string,"dailyMinutes":number,"xp":number,"steps":[{"id":string,"title":string,"subject":string,"minutes":number,"xp":number}],"why":[string]}. Student name: ${name || 'Student'}. Track: ${trackObj?.title}. Session: ${session}. Subjects: ${picked.join(', ')}. Daily minutes: ${minutes}. Level: ${levelObj?.label}. Give exactly 4 steps. If the track is Class 10, name CBSE sample papers and repeat topics like AI Project Cycle and Evaluation. Keep sentences short.`
           });
           const parsed = parseJsonLoose(text);
           if (parsed && Array.isArray(parsed.steps) && parsed.steps.length) {
@@ -207,24 +206,34 @@ export default function Onboarding() {
   const finish = () => {
     completeOnboarding({
       name: name.trim() || 'Student',
-      track: track?.title || 'Class 10 Foundation',
+      track: track?.title || 'Class 10 Boards',
+      trackId: track?.id || 'cbse10',
+      session: session || SESSIONS[track?.id || 'cbse10'][0].id,
       subjects: picked.length ? picked : track?.subjects || [],
       minutes,
-      level: LEVELS.find(l => l.id === level)?.label || 'Basics',
+      level: LEVELS.find(l => l.id === level)?.label || 'Know the basics',
       plan
     });
-    const goFoundation = trackId === 'ai417' || trackId === 'foundation10' || picked.includes('AI 417');
+    const goFoundation = trackId === 'cbse10';
     navigate(goFoundation ? '/foundation' : '/study', { replace: true });
   };
 
   const skip = () => {
-    const basePlan = buildLocalPlan({ name: 'Student', track: 'Class 10 Foundation', subjects: ['AI 417', 'Mathematics', 'Science'], minutes: 20, level: 'Basics' });
-    completeOnboarding({
+    const basePlan = buildLocalPlan({
       name: 'Student',
-      track: 'Class 10 Foundation',
+      track: 'Class 10 Boards',
       subjects: ['AI 417', 'Mathematics', 'Science'],
       minutes: 20,
-      level: 'Basics',
+      level: 'Know the basics'
+    });
+    completeOnboarding({
+      name: 'Student',
+      track: 'Class 10 Boards',
+      trackId: 'cbse10',
+      session: '2026-27',
+      subjects: ['AI 417', 'Mathematics', 'Science'],
+      minutes: 20,
+      level: 'Know the basics',
       plan: basePlan
     });
     navigate('/study', { replace: true });
@@ -252,7 +261,7 @@ export default function Onboarding() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          {step < 5 && (
+          {step < TOTAL_STEPS - 1 && (
             <button
               type="button"
               onClick={skip}
@@ -283,7 +292,7 @@ export default function Onboarding() {
               <div className="pp-onboard-chips">
                 <span><Check size={14} /> CBSE sample papers</span>
                 <span><Check size={14} /> Oswaal · Next Toppers · PW</span>
-                <span><Check size={14} /> AI subject 417 · Class 10</span>
+                <span><Check size={14} /> Class 10 with AI 417</span>
               </div>
               <button type="button" onClick={() => setStep(1)} className="pp-duo-btn is-primary mt-8 w-full max-w-[360px]">
                 Let&apos;s go <ArrowRight size={19} />
@@ -307,7 +316,7 @@ export default function Onboarding() {
                 value={name}
                 onChange={e => setName(e.target.value)}
                 onKeyDown={e => {
-                  if (e.key === 'Enter' && name.trim()) setStep(2);
+                  if (e.key === 'Enter' && name.trim().length >= 2) setStep(2);
                 }}
                 placeholder="e.g. Rahul"
                 maxLength={30}
@@ -329,9 +338,11 @@ export default function Onboarding() {
           {step === 2 && (
             <div className="pp-onboard-step">
               <h1 className="text-[28px] font-extrabold leading-tight text-ink sm:text-[34px]">
-                What do you want to learn?
+                What are you preparing for?
               </h1>
-              <p className="mt-2 text-[14.5px] text-ink-2">Pick one. Sankalp AI changes papers and lessons to match.</p>
+              <p className="mt-2 text-[14.5px] text-ink-2">
+                Pick one. Sankalp AI changes papers, lessons and the exam countdown to match.
+              </p>
               <div className="mt-6 flex flex-col gap-3">
                 {TRACKS.map(t => {
                   const Icon = t.icon;
@@ -363,6 +374,13 @@ export default function Onboarding() {
                   );
                 })}
               </div>
+              <div className="mt-4 flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-[13px] leading-relaxed text-ink-2">
+                <Brain size={18} className="mt-0.5 shrink-0 text-primary" />
+                <p>
+                  <span className="font-bold text-ink">AI 417</span> is part of Class 10 Boards here. Pick it in the
+                  next steps to get the CBSE AI sample papers, repeat topics and quizzes.
+                </p>
+              </div>
               <button
                 type="button"
                 disabled={!trackId}
@@ -374,8 +392,79 @@ export default function Onboarding() {
             </div>
           )}
 
-          {/* Step 3: subjects */}
+          {/* Step 3: session */}
           {step === 3 && (
+            <div className="pp-onboard-step">
+              <div className="mb-4 flex items-center gap-2 text-[13px] font-bold text-ink-2">
+                <CalendarDays size={16} className="text-primary" /> Exam session
+              </div>
+              <h1 className="text-[28px] font-extrabold leading-tight text-ink sm:text-[34px]">
+                Which session are you in?
+              </h1>
+              <p className="mt-2 text-[14.5px] text-ink-2">
+                I show the exam countdown from the official announced date.
+              </p>
+              <div className="mt-6 flex flex-col gap-3">
+                {sessionOptions.map(s => {
+                  const active = session === s.id;
+                  const info = getExamInfo(trackId, s.id);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSession(s.id)}
+                      aria-pressed={active}
+                      className={`pp-duo-opt ${active ? 'is-selected' : ''}`}
+                    >
+                      <span className="min-w-0 flex-1 text-left">
+                        <span className="block text-[16px] font-extrabold text-ink">
+                          {info.name} · {s.label}
+                        </span>
+                        <span className="mt-0.5 block text-[12.5px] text-ink-2">
+                          {info.announced
+                            ? `Announced: starts ${new Date(`${info.start}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                            : `Not announced yet · expected ${info.expected}`}
+                        </span>
+                      </span>
+                      {active && (
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
+                          <Check size={16} strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {examInfo && (
+                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-[12.5px] leading-relaxed text-ink-2">
+                  <CalendarDays size={17} className="mt-0.5 shrink-0 text-primary" />
+                  <p>
+                    {examInfo.announced ? (
+                      <>
+                        <span className="font-bold text-ink">{examInfo.days} days</span> to {examInfo.name}.{' '}
+                        {examInfo.note}
+                      </>
+                    ) : (
+                      <>
+                        <span className="font-bold text-ink">{examInfo.name}</span>: {examInfo.note}
+                      </>
+                    )}
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                disabled={!session}
+                onClick={() => setStep(4)}
+                className="pp-duo-btn is-primary mt-7 w-full"
+              >
+                Continue <ArrowRight size={19} />
+              </button>
+            </div>
+          )}
+
+          {/* Step 4: subjects */}
+          {step === 4 && (
             <div className="pp-onboard-step">
               <h1 className="text-[28px] font-extrabold leading-tight text-ink sm:text-[34px]">
                 Which subjects should I focus on?
@@ -395,7 +484,7 @@ export default function Onboarding() {
                       className={`pp-duo-chip ${active ? 'is-selected' : ''}`}
                     >
                       {active && <Check size={15} strokeWidth={3} />}
-                      {s}
+                      {s === 'AI 417' ? 'Artificial Intelligence (417)' : s}
                     </button>
                   );
                 })}
@@ -404,27 +493,25 @@ export default function Onboarding() {
                 <div className="mt-5 flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-[13px] text-ink-2">
                   <Brain size={18} className="mt-0.5 shrink-0 text-primary" />
                   <p>
-                    <span className="font-bold text-ink">AI 417 (Class 10)</span> is a CBSE skill subject.
-                    I auto-pick the latest CBSE sample paper, Oswaal, Next Toppers and PW papers, plus
-                    repeated topics from the last 5 years.
+                    <span className="font-bold text-ink">AI 417 (Class 10)</span> is a CBSE skill subject. I auto-pick
+                    the latest CBSE sample paper, Oswaal, Next Toppers and PW papers, repeated topics from the last
+                    5 years and repeat-question quizzes.
                   </p>
                 </div>
               )}
-              <div className="mt-7 flex gap-3">
-                <button
-                  type="button"
-                  disabled={!picked.length}
-                  onClick={() => setStep(4)}
-                  className="pp-duo-btn is-primary w-full"
-                >
-                  Continue <ArrowRight size={19} />
-                </button>
-              </div>
+              <button
+                type="button"
+                disabled={!picked.length}
+                onClick={() => setStep(5)}
+                className="pp-duo-btn is-primary mt-7 w-full"
+              >
+                Continue <ArrowRight size={19} />
+              </button>
             </div>
           )}
 
-          {/* Step 4: daily minutes */}
-          {step === 4 && (
+          {/* Step 5: daily minutes */}
+          {step === 5 && (
             <div className="pp-onboard-step">
               <div className="mb-4 flex items-center gap-2 text-[13px] font-bold text-ink-2">
                 <Clock size={16} className="text-primary" /> Daily goal
@@ -462,14 +549,14 @@ export default function Onboarding() {
                   );
                 })}
               </div>
-              <button type="button" onClick={() => setStep(5)} className="pp-duo-btn is-primary mt-7 w-full">
+              <button type="button" onClick={() => setStep(6)} className="pp-duo-btn is-primary mt-7 w-full">
                 Continue <ArrowRight size={19} />
               </button>
             </div>
           )}
 
-          {/* Step 5: level + AI plan */}
-          {step === 5 && phase === 'idle' && (
+          {/* Step 6: level */}
+          {step === 6 && (
             <div className="pp-onboard-step">
               <h1 className="text-[28px] font-extrabold leading-tight text-ink sm:text-[34px]">
                 How do you feel about {track?.title}?
@@ -510,7 +597,7 @@ export default function Onboarding() {
             </div>
           )}
 
-          {step === 5 && phase === 'gen' && (
+          {step === TOTAL_STEPS - 1 && phase === 'gen' && (
             <div className="pp-onboard-step text-center">
               <div className="pp-mascot-bob mx-auto w-fit">
                 <Mascot size={132} />
@@ -542,7 +629,7 @@ export default function Onboarding() {
             </div>
           )}
 
-          {step === 5 && phase === 'ready' && plan && (
+          {step === TOTAL_STEPS - 1 && phase === 'ready' && plan && (
             <div className="pp-onboard-step">
               <div className="flex items-center gap-4">
                 <Mascot size={96} className="shrink-0" />
@@ -607,7 +694,7 @@ export default function Onboarding() {
               )}
 
               <button type="button" onClick={finish} className="pp-duo-btn is-success mt-7 w-full">
-                Start learning <ArrowRight size={19} />
+                Start learning · +50 XP <ArrowRight size={19} />
               </button>
               <button type="button" onClick={back} className="pp-duo-btn is-ghost mt-2 w-full">
                 Change my answers
@@ -617,7 +704,7 @@ export default function Onboarding() {
         </div>
 
         <p className="mt-8 text-center text-[12px] text-ink-3">
-          Repeat topics ready for your track: {repeatRadar.length} in AI 417 · 100% AI powered
+          Repeat topics ready for AI 417: {repeatRadar.length} · AI powered
         </p>
       </div>
     </div>

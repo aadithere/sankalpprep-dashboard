@@ -7,16 +7,20 @@ import {
   Check,
   ChevronRight,
   Compass,
+  Flame,
   GraduationCap,
+  ListChecks,
   MessageCircle,
   Moon,
   Search,
   Sun,
   TrendingUp,
+  Trophy,
   UserRound
 } from 'lucide-react';
 import { useData } from '../dataContext';
 import { usePrefs } from '../prefs';
+import { daysUntil, getExamInfo } from '../lib/exams';
 import { useTheme } from '../theme';
 import CountUp from './CountUp';
 import PageSkeleton from './Skeleton';
@@ -25,6 +29,8 @@ import { ProgressBar } from './ui';
 const NAV = [
   { to: '/study', label: 'Study', icon: BookOpen },
   { to: '/foundation', label: 'Foundation', icon: GraduationCap },
+  { to: '/quiz', label: 'Quiz', icon: ListChecks },
+  { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { to: '/progress', label: 'Progress', icon: TrendingUp },
   { to: '/explore', label: 'Explore', icon: Compass },
   { to: '/doubts', label: 'Doubts', icon: MessageCircle },
@@ -34,6 +40,8 @@ const NAV = [
 const TITLES = {
   '/study': 'Study',
   '/foundation': 'Foundation Classes',
+  '/quiz': 'Quiz',
+  '/leaderboard': 'Leaderboard',
   '/progress': 'Progress',
   '/explore': 'Explore',
   '/doubts': 'Doubts',
@@ -54,19 +62,15 @@ const SAVED = [
   { title: 'AIIMS Previous Year Paper 2025', meta: 'High yield · NEET', to: '/study' }
 ];
 
-function daysToNeet() {
-  const target = new Date('2027-05-02T00:00:00');
-  const diff = Math.ceil((target - new Date()) / 86400000);
-  return Math.max(0, diff);
-}
-
 function Sidebar() {
   const { data } = useData();
   const { prefs } = usePrefs();
   const { student } = data;
-  const trackLabel = prefs.track || 'NEET · JEE 2027';
+  const trackLabel = prefs.track || 'Class 10 Boards';
+  const exam = getExamInfo(prefs.trackId || '', prefs.session || '');
+  const days = exam.announced ? daysUntil(exam.start) : null;
   return (
-    <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col border-r border-line bg-surface px-4 py-5 lg:flex">
+    <aside className="pp-scroll sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col overflow-y-auto border-r border-line bg-surface px-4 py-5 lg:flex">
       <div className="flex items-center gap-3 px-2">
         <span className="relative grid h-10 w-10 place-items-center rounded-[14px] bg-primary font-display text-[21px] font-extrabold text-on-primary">
           S
@@ -106,15 +110,29 @@ function Sidebar() {
       <div className="flex-1" />
 
       <div className="rounded-[20px] border border-line-2 bg-surface-2 p-4">
-        <p className="pp-eyebrow">Target · AIIMS Delhi</p>
-        <p className="mt-2 flex items-baseline gap-1.5">
-          <CountUp value={daysToNeet()} className="pp-display-num text-[34px] font-bold text-ink" />
-          <span className="text-[12px] font-medium text-ink-2">days to NEET 2027</span>
-        </p>
+        <p className="pp-eyebrow">Exam countdown</p>
+        {exam.announced && days !== null ? (
+          <p className="mt-2 flex items-baseline gap-1.5">
+            <CountUp value={Math.max(0, days)} className="pp-display-num text-[34px] font-bold text-ink" />
+            <span className="text-[12px] font-medium text-ink-2">days to {exam.name}</span>
+          </p>
+        ) : (
+          <p className="mt-2 text-[15px] font-bold leading-snug text-ink">
+            {exam.name}
+            <span className="mt-1 block text-[12px] font-medium text-ink-2">
+              Date not announced · expected {exam.expected}
+            </span>
+          </p>
+        )}
+        {exam.announced && (
+          <p className="mt-1 text-[11.5px] text-ink-3">
+            Starts {new Date(`${exam.start}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+          </p>
+        )}
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-ink-2">
-            <span>Syllabus done</span>
-            <span className="font-bold text-ink">74%</span>
+            <span>Daily goal</span>
+            <span className="font-bold text-ink">{prefs.minutes || 20} min</span>
           </div>
           <ProgressBar value={74} />
         </div>
@@ -193,6 +211,14 @@ function Topbar({ theme, toggleTheme }) {
       </form>
 
       <div className="relative flex items-center gap-2.5" ref={panelRef}>
+        <button
+          type="button"
+          onClick={() => navigate('/leaderboard')}
+          aria-label="XP and leaderboard"
+          className="pp-focus hidden items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-2 text-[12.5px] font-bold text-ink transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+        >
+          <Flame size={14} className="text-warning" /> {Number(prefs.xp || 0)} XP
+        </button>
         <button
           type="button"
           aria-label="Notifications"

@@ -1,32 +1,44 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Award,
   Brain,
+  Camera,
   Check,
   ChevronRight,
   CreditCard,
   GraduationCap,
   KeyRound,
   Languages,
+  LogOut,
   RotateCcw,
   Sparkles,
   Target,
+  Trash2,
   UserCheck,
   Users,
   X
 } from 'lucide-react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
-import IdCard from '../components/IdCard';
+import IdCardFace, { CARD_THEMES } from '../components/IdCard';
 import { useData } from '../dataContext';
 import { usePrefs } from '../prefs';
+import { useAuth } from '../auth';
 import { hasKey } from '../lib/ai';
 import { Badge, Card, IconTile, PageHeader, ProgressBar, SectionHead } from '../components/ui';
+
+const SWATCH = {
+  lavender: '#cdb1f5',
+  ocean: '#8bc4fb',
+  sunset: '#ffb894',
+  mint: '#8fe3c2',
+  midnight: '#55618f'
+};
 
 function AiSettings() {
   const { prefs, setAi, resetOnboarding } = usePrefs();
   const navigate = useNavigate();
-  const [provider, setProvider] = useState(prefs.ai.provider || 'openai');
+  const [provider, setProvider] = useState(prefs.ai.provider || 'openrouter');
   const [key, setKey] = useState(prefs.ai.key || '');
   const [model, setModel] = useState(prefs.ai.model || '');
   const [baseUrl, setBaseUrl] = useState(prefs.ai.baseUrl || '');
@@ -40,6 +52,12 @@ function AiSettings() {
 
   const field =
     'pp-focus h-11 w-full rounded-2xl border border-line bg-surface-2 px-4 text-[13.5px] text-ink placeholder:text-ink-3';
+  const modelPlaceholder =
+    provider === 'gemini'
+      ? 'gemini-2.0-flash'
+      : provider === 'openrouter'
+        ? 'meta-llama/llama-3.3-70b-instruct:free'
+        : 'gpt-4o-mini';
 
   return (
     <Card className="p-6">
@@ -55,23 +73,15 @@ function AiSettings() {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-[12px] font-semibold text-ink-2">Provider</span>
-          <select
-            value={provider}
-            onChange={e => setProvider(e.target.value)}
-            className={`${field} pp-select`}
-          >
+          <select value={provider} onChange={e => setProvider(e.target.value)} className={`${field} pp-select`}>
+            <option value="openrouter">OpenRouter (open-source models)</option>
             <option value="openai">OpenAI-compatible</option>
             <option value="gemini">Google Gemini</option>
           </select>
         </label>
         <label className="block">
           <span className="mb-1.5 block text-[12px] font-semibold text-ink-2">Model</span>
-          <input
-            value={model}
-            onChange={e => setModel(e.target.value)}
-            placeholder={provider === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini'}
-            className={field}
-          />
+          <input value={model} onChange={e => setModel(e.target.value)} placeholder={modelPlaceholder} className={field} />
         </label>
         <label className="block sm:col-span-2">
           <span className="mb-1.5 block text-[12px] font-semibold text-ink-2">API key</span>
@@ -84,13 +94,13 @@ function AiSettings() {
             className={field}
           />
         </label>
-        {provider === 'openai' && (
+        {provider !== 'gemini' && (
           <label className="block sm:col-span-2">
             <span className="mb-1.5 block text-[12px] font-semibold text-ink-2">Base URL (optional)</span>
             <input
               value={baseUrl}
               onChange={e => setBaseUrl(e.target.value)}
-              placeholder="https://api.openai.com/v1"
+              placeholder={provider === 'openrouter' ? 'https://openrouter.ai/api/v1' : 'https://api.openai.com/v1'}
               className={field}
             />
           </label>
@@ -116,8 +126,8 @@ function AiSettings() {
         </button>
       </div>
       <p className="mt-4 text-[12px] leading-relaxed text-ink-3">
-        Without a key, Sankalp AI uses the built-in smart plan and repeat-topic list. With a key, it
-        writes your plan, answers doubts and analyses papers live.
+        OpenRouter gives free open-source models. Without a key, Sankalp AI uses the built-in plan,
+        question bank and repeat list.
       </p>
     </Card>
   );
@@ -125,16 +135,83 @@ function AiSettings() {
 
 export default function Profile() {
   const { data } = useData();
-  const { prefs } = usePrefs();
+  const { prefs, setPhoto, setCardTheme } = usePrefs();
+  const { user, guest, signOut, exitGuest } = useAuth();
   const { progress, testHistory } = data;
   const [showId, setShowId] = useState(false);
+  const [modalFlipped, setModalFlipped] = useState(false);
+  const [inlineFlipped, setInlineFlipped] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+  const fileRef = useRef(null);
   const { student } = data;
   const studentName = prefs.name ? prefs.name : student.name;
-  const displayStudent = { ...student, name: studentName };
+  const initials =
+    studentName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(p => p[0])
+      .join('')
+      .toUpperCase() || student.initials;
+  const displayStudent = { ...student, name: studentName, initials };
+  const details = {
+    rollNo: student.rollNo,
+    validTill: student.validTill,
+    track: prefs.track || student.targetExam,
+    session: prefs.session || '2026-27',
+    subjects: prefs.subjects || [],
+    xp: prefs.xp || 0,
+    email: user?.email || ''
+  };
 
-  const details = [
+  const onPhoto = file => {
+    setPhotoError('');
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setPhotoError('Please pick an image file.');
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      setPhotoError('Image is too large. Pick one under 12 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 640;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL('image/webp', 0.86);
+        if (!dataUrl.startsWith('data:image/webp')) dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+        setPhoto(dataUrl);
+      };
+      img.onerror = () => setPhotoError('Could not read that image. Try another one.');
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const doSignOut = async () => {
+    if (guest) exitGuest();
+    else await signOut();
+    window.location.assign('/login');
+  };
+
+  const accountDetails = [
     { icon: Target, tone: 'primary', label: 'Primary Target Exam', value: prefs.track || student.targetExam },
-    { icon: GraduationCap, tone: 'tertiary', label: 'Target Medical College', value: student.targetCollege },
+    {
+      icon: GraduationCap,
+      tone: 'tertiary',
+      label: prefs.trackId === 'cbse10' ? 'Board Session' : 'Target College',
+      value: prefs.trackId === 'cbse10' ? prefs.session || '2026-27' : student.targetCollege
+    },
     { icon: Languages, tone: 'secondary', label: 'Language Medium', value: student.language },
     { icon: Award, tone: 'success', label: 'SankalpPrep Scholarship Tier', value: student.scholarshipTier },
     { icon: Users, tone: 'primary', label: 'Active Cohort', value: student.cohort },
@@ -152,7 +229,7 @@ export default function Profile() {
         <PageHeader
           eyebrow="Student profile"
           title="Profile"
-          desc="Your account, target exam, scholarship and ID card."
+          desc="Your account, target exam, scholarship and student ID card."
         />
       </AnimatedContent>
 
@@ -172,18 +249,43 @@ export default function Profile() {
                   {student.initials}
                 </div>
                 <h2 className="mt-4 text-[24px] font-bold leading-tight text-ink">{studentName}</h2>
-                <p className="mt-1 text-[13.5px] text-ink-2">{student.role}</p>
+                <p className="mt-1 text-[13.5px] text-ink-2">{user?.email || student.role}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Badge tone="primary">{prefs.track || 'NEET & JEE 2027'}</Badge>
                   <Badge tone="secondary">Scholar</Badge>
+                  <Badge tone="success">{Number(prefs.xp || 0)} XP</Badge>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowId(true)}
-                  className="pp-focus mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
-                >
-                  <CreditCard size={16} /> View ID card
-                </button>
+                <div className="mt-5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    className="pp-focus inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Camera size={15} /> Change photo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModalFlipped(false);
+                      setShowId(true);
+                    }}
+                    className="pp-focus inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <CreditCard size={15} /> View ID card
+                  </button>
+                </div>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  aria-label="Upload ID card photo"
+                  onChange={e => {
+                    onPhoto(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
+                />
+                {photoError && <p className="mt-2 text-[12px] font-medium text-danger">{photoError}</p>}
                 <div className="mt-6 grid grid-cols-3 gap-3 border-t border-line-2 pt-5 text-center">
                   <div>
                     <p className="pp-display-num text-[22px] font-bold text-ink">18</p>
@@ -221,6 +323,79 @@ export default function Profile() {
         </div>
 
         <div className="flex flex-col gap-5 lg:col-span-8">
+          {/* Inline flippable ID card */}
+          <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.08}>
+            <Card className="p-6">
+              <SectionHead
+                title="Student ID card"
+                desc="Tap the card to flip it. The back side shows all your details."
+                action={
+                  <Badge tone="primary">
+                    <CreditCard size={12} /> {inlineFlipped ? 'Back side' : 'Front side'}
+                  </Badge>
+                }
+              />
+              <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+                <div className="shrink-0">
+                  <IdCardFace
+                    student={displayStudent}
+                    photo={prefs.photo}
+                    theme={prefs.cardTheme || 'lavender'}
+                    flipped={inlineFlipped}
+                    onFlip={() => setInlineFlipped(f => !f)}
+                    details={details}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12px] font-bold text-ink-2">Card colour</p>
+                  <div className="mt-2 flex flex-wrap gap-2.5">
+                    {CARD_THEMES.map(t => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        aria-label={`${t.label} card colour`}
+                        aria-pressed={(prefs.cardTheme || 'lavender') === t.id}
+                        title={t.label}
+                        onClick={() => setCardTheme(t.id)}
+                        className={`pp-theme-swatch ${(prefs.cardTheme || 'lavender') === t.id ? 'is-active' : ''}`}
+                        style={{ background: SWATCH[t.id] }}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-[12.5px] leading-relaxed text-ink-2">
+                    Upload your own photo with <span className="font-semibold text-ink">Change photo</span>. It
+                    is saved to your account and shown on the card.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileRef.current?.click()}
+                      className="pp-focus inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[12.5px] font-bold text-on-primary transition-transform hover:-translate-y-0.5"
+                    >
+                      <Camera size={14} /> Upload photo
+                    </button>
+                    {prefs.photo && (
+                      <button
+                        type="button"
+                        onClick={() => setPhoto('')}
+                        className="pp-focus inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[12.5px] font-semibold text-ink-2 transition-colors hover:border-danger hover:text-danger"
+                      >
+                        <Trash2 size={14} /> Remove photo
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setInlineFlipped(f => !f)}
+                      className="pp-focus inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[12.5px] font-semibold text-ink-2 transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <RotateCcw size={14} /> Flip card
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </AnimatedContent>
+
           <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.1}>
             <Card className="p-6">
               <SectionHead
@@ -229,7 +404,7 @@ export default function Profile() {
                 action={<Badge tone="success">Active</Badge>}
               />
               <ul className="divide-y divide-line-2">
-                {details.map(d => (
+                {accountDetails.map(d => (
                   <li key={d.label} className="flex items-center gap-4 py-4">
                     <IconTile tone={d.tone} className="!h-11 !w-11">
                       <d.icon size={19} />
@@ -252,6 +427,26 @@ export default function Profile() {
           <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.14}>
             <AiSettings />
           </AnimatedContent>
+
+          <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.16}>
+            <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
+              <div>
+                <p className="text-[13.5px] font-bold text-ink">
+                  {user ? `Signed in as ${user.email}` : guest ? 'Browsing as guest' : 'Local mode'}
+                </p>
+                <p className="mt-0.5 text-[12px] text-ink-3">
+                  {user ? 'Your plan, XP and card are saved to your Supabase account.' : 'Sign in to save your plan, XP and card.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={doSignOut}
+                className="pp-focus inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[12.5px] font-semibold text-ink-2 transition-colors hover:border-danger hover:text-danger"
+              >
+                <LogOut size={14} /> {user ? 'Sign out' : 'Go to login'}
+              </button>
+            </Card>
+          </AnimatedContent>
         </div>
       </div>
 
@@ -273,15 +468,17 @@ export default function Profile() {
               >
                 <X size={18} />
               </button>
-              <IdCard student={displayStudent} />
+              <IdCardFace
+                student={displayStudent}
+                photo={prefs.photo}
+                theme={prefs.cardTheme || 'lavender'}
+                flipped={modalFlipped}
+                onFlip={() => setModalFlipped(f => !f)}
+                details={details}
+              />
               <p className="mt-5 text-center text-[12px] text-white/65">
-                Student ID card · {student.rollNo} · Valid till {student.validTill}
+                Tap the card to flip · Roll {student.rollNo} · Valid till {student.validTill}
               </p>
-              {!prefs.ai.key && (
-                <p className="mt-1 text-center text-[11.5px] text-white/40">
-                  {prefs.track ? `${prefs.track} · ` : ''}100% AI powered
-                </p>
-              )}
             </div>
           </div>
         </div>

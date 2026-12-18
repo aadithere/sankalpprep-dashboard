@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
+  ArrowRight,
   ArrowUpRight,
   BadgeCheck,
   BookOpenCheck,
@@ -8,6 +10,7 @@ import {
   Clock,
   Flame,
   GraduationCap,
+  ListChecks,
   RefreshCw,
   Sparkles,
   Target
@@ -30,7 +33,8 @@ const heatTone = heat => (heat >= 90 ? 'danger' : heat >= 80 ? 'warning' : 'prim
 const FILTERS = subjects.filter(s => s.id !== 'all');
 
 export default function Foundation() {
-  const { prefs } = usePrefs();
+  const navigate = useNavigate();
+  const { prefs, addXp } = usePrefs();
   const [filter, setFilter] = useState('ai417');
   const [analysis, setAnalysis] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
@@ -132,6 +136,13 @@ export default function Foundation() {
               >
                 Marking scheme <ArrowUpRight size={15} />
               </a>
+              <button
+                type="button"
+                onClick={() => navigate('/quiz')}
+                className="pp-focus inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-[13.5px] font-bold text-white transition-colors hover:bg-white/20"
+              >
+                <ListChecks size={15} /> Repeat-question quiz
+              </button>
             </div>
           </div>
         </section>
@@ -265,8 +276,8 @@ export default function Foundation() {
         <div className="flex flex-col gap-5 lg:col-span-5">
           <Card className="p-6">
             <SectionHead
-              title="Ask Sankalp AI to analyse"
-              desc="Get a short revision order from the repeat list."
+              title="Ask open-source AI to analyse"
+              desc="An open model checks the repeat list and gives a revision order."
               action={
                 <IconTile tone="primary" className="!h-10 !w-10">
                   <Sparkles size={18} />
@@ -280,6 +291,13 @@ export default function Foundation() {
               className="pp-focus inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-[13px] font-bold text-on-primary transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
             >
               <Sparkles size={15} /> {aiBusy ? 'Sankalp AI is thinking…' : 'Run AI analysis'}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/quiz')}
+              className="pp-focus mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[13px] font-bold text-ink transition-colors hover:border-primary hover:text-primary"
+            >
+              <ListChecks size={15} /> Quiz on repeat topics <ArrowRight size={14} />
             </button>
             {aiError && (
               <p className="mt-3 rounded-2xl bg-warning-soft px-4 py-3 text-[12.5px] font-medium text-warning">{aiError}</p>
@@ -295,9 +313,9 @@ export default function Foundation() {
                 <li className="flex gap-2"><Check size={15} className="mt-0.5 shrink-0 text-success" /> Solve the latest CBSE SQP in 2 hours, then check with the marking scheme.</li>
               </ul>
             )}
-            {!hasKey(prefs.ai) && (
+                          {!hasKey(prefs.ai) && (
               <p className="mt-4 text-[11.5px] text-ink-3">
-                Add your AI key in Profile → AI settings to switch on live AI.
+                Add a free OpenRouter key in Profile → AI settings to switch on live AI.
               </p>
             )}
           </Card>
@@ -316,7 +334,11 @@ export default function Foundation() {
                 <li key={s.id || i}>
                   <button
                     type="button"
-                    onClick={() => setSteps(prev => prev.map((x, j) => (j === i ? { ...x, done: !x.done } : x)))}
+                    onClick={() => {
+                      const nextDone = !s.done;
+                      addXp(nextDone ? s.xp || 15 : -(s.xp || 15));
+                      setSteps(prev => prev.map((x, j) => (j === i ? { ...x, done: nextDone } : x)));
+                    }}
                     aria-pressed={s.done}
                     className={`pp-focus flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors ${
                       s.done ? 'border-success/40 bg-success-soft/50' : 'border-line-2 hover:border-primary/50'
