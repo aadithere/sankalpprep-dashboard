@@ -871,10 +871,56 @@ html:active-view-transition *::after {
 }
 
 /* ---------- Login + quiz + leaderboard helpers ---------- */
-.pp-login {
+.pp-auth {
+  background: var(--bg);
+}
+.pp-auth-scene {
   background:
-    radial-gradient(900px 520px at 88% -12%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
-    var(--bg);
+    radial-gradient(560px 460px at 50% 36%, rgba(255, 176, 32, 0.22), transparent 70%),
+    radial-gradient(760px 520px at 88% 104%, rgba(63, 116, 255, 0.4), transparent 70%),
+    linear-gradient(160deg, #0c1633 0%, #13214a 55%, #1a2c63 100%);
+}
+.pp-auth-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1.4px);
+  background-size: 48px 48px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+.pp-auth-glow {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 183, 60, 0.34), transparent 66%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.pp-auth-field {
+  height: 48px;
+  width: 100%;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  padding-left: 42px;
+  padding-right: 16px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.pp-auth-field::placeholder {
+  color: var(--ink-3);
+}
+.pp-auth-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
 }
 .pp-quiz-option {
   display: flex;
