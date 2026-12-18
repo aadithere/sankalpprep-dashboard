@@ -12,3 +12,13 @@ promo/clips/
 promo/frames/
 __pycache__/
 *.pyc
+
+# app builds
+release/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab

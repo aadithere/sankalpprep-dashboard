@@ -1,0 +1,12 @@
+{
+  "appId": "com.sankalpprep.app",
+  "appName": "SankalpPrep",
+  "webDir": "dist",
+  "backgroundColor": "#0c1833",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
