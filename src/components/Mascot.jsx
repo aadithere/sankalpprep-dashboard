@@ -1,7 +1,9 @@
 // SankalpPrep mascot: "Sankalp" the little diya lamp. A warm study lamp with a pencil.
-// Used on the sign-in page and in onboarding.
+// Used on the sign-in page and in onboarding. Wears a Santa hat in the Christmas season.
 
-export default function Mascot({ size = 120, className = '', mood = 'happy' }) {
+import { isChristmasSeason } from '../lib/festive';
+
+export default function Mascot({ size = 120, className = '', mood = 'happy', santa = isChristmasSeason() }) {
   return (
     <svg viewBox="0 0 200 200" width={size} height={size} className={className} aria-hidden="true">
       <defs>
@@ -66,6 +68,20 @@ export default function Mascot({ size = 120, className = '', mood = 'happy' }) {
         d="M100 74 C108 84 112 94 107 104 C104.5 109 102 111 100 111 C98 111 95.5 109 93 104 C88 94 92 84 100 74 Z"
         fill="#ffe9a3"
       />
+
+      {/* Santa hat (Christmas season) */}
+      {santa && (
+        <g>
+          <path
+            d="M72 50 C76 28 96 12 118 12 C128 12 136 18 140 26 C132 24 126 28 124 36 C122 42 126 47 130 50 Z"
+            fill="#e03131"
+          />
+          <path d="M84 44 C88 30 100 20 114 17" fill="none" stroke="#ff7b7b" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          <rect x="66" y="46" width="68" height="15" rx="7.5" fill="#ffffff" />
+          <rect x="66" y="54" width="68" height="7" rx="3.5" fill="#dbe5f7" opacity="0.8" />
+          <circle cx="141" cy="27" r="8" fill="#ffffff" />
+        </g>
+      )}
 
       {/* face */}
       <circle cx="78" cy="146" r="13" fill="#ffffff" />

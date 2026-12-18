@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './auth';
 import { PrefsProvider, usePrefs } from './prefs';
 import { DataProvider } from './dataContext';
 import Layout from './components/Layout';
+import Snowfall from './components/Snowfall';
 import Study from './pages/Study';
 import Progress from './pages/Progress';
 import Explore from './pages/Explore';
@@ -93,6 +94,7 @@ export default function App() {
           <DataProvider>
             <BrowserRouter>
               <ScrollToTop />
+              <Snowfall />
               <Routes>
                 <Route path="/login" element={<LoginRoute />} />
                 <Route

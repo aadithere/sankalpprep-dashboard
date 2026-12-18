@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Lock, Mail, Star } from 'lucide-react';
 import Mascot from '../components/Mascot';
+import { isChristmasSeason } from '../lib/festive';
 import { useAuth } from '../auth';
 import { usePrefs } from '../prefs';
 
@@ -202,6 +203,11 @@ export default function Login() {
           <p className="mt-4 max-w-[360px] text-[15px] leading-relaxed text-[#b9c8f2]">
             Your plan, XP and ID card stay saved on every device.
           </p>
+          {isChristmasSeason() && (
+            <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#ffd98a]/30 bg-[#ffd98a]/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#ffd98a]">
+              <Star size={13} className="fill-[#ffd98a]" /> Merry Christmas from SankalpPrep
+            </p>
+          )}
         </div>
       </aside>
 
