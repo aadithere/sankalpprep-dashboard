@@ -30,15 +30,7 @@ import ClickSpark from '../components/reactbits/ClickSpark';
 import StarBorder from '../components/reactbits/StarBorder';
 import CountUp from '../components/CountUp';
 import { usePrefs } from '../prefs';
-import {
-  gradeObjective,
-  gradeSubjective,
-  objectiveQuestions,
-  objectiveTestMeta,
-  subjectiveQuestions,
-  subjectiveSections,
-  subjectiveTestMeta
-} from '../lib/testPapers';
+import { getSubject, gradeObjectivePaper, gradeSubjectivePaper, sectionTones, testSubjects } from '../lib/testSubjects';
 import { scanAnswerImage } from '../lib/ocr';
 import { Badge, Card, IconTile, PageHeader, ProgressBar, SectionHead } from '../components/ui';
 
@@ -76,11 +68,16 @@ export default function Tests() {
   const { prefs, addXp } = usePrefs();
   const [view, setView] = useState('home');
   const [attempts, setAttempts] = useState(loadAttempts);
+  const [subjectId, setSubjectId] = useState(testSubjects[0].id);
+  const paper = getSubject(subjectId);
+  const objectiveQuestions = paper.objectiveQuestions;
+  const subjectiveQuestions = paper.subjectiveQuestions;
+  const subjectiveSections = paper.subjectiveSections;
 
   // Objective test state
   const [objIndex, setObjIndex] = useState(0);
-  const [objAnswers, setObjAnswers] = useState(() => Array(objectiveQuestions.length).fill(-1));
-  const [objTime, setObjTime] = useState(objectiveTestMeta.minutes * 60);
+  const [objAnswers, setObjAnswers] = useState(() => Array(paper.objectiveQuestions.length).fill(-1));
+  const [objTime, setObjTime] = useState(paper.objectiveMinutes * 60);
   const [objResult, setObjResult] = useState(null);
   const [objXp, setObjXp] = useState(0);
   const objAnswersRef = useRef(objAnswers);
@@ -88,7 +85,7 @@ export default function Tests() {
 
   // Subjective test state
   const [subAnswers, setSubAnswers] = useState({});
-  const [subTime, setSubTime] = useState(subjectiveTestMeta.minutes * 60);
+  const [subTime, setSubTime] = useState(paper.subjectiveMinutes * 60);
   const [subResult, setSubResult] = useState(null);
   const [subXp, setSubXp] = useState(0);
   const [ocr, setOcr] = useState({});
@@ -111,7 +108,7 @@ export default function Tests() {
   const startObjective = () => {
     setObjIndex(0);
     setObjAnswers(Array(objectiveQuestions.length).fill(-1));
-    setObjTime(objectiveTestMeta.minutes * 60);
+    setObjTime(paper.objectiveMinutes * 60);
     setObjResult(null);
     setObjXp(0);
     setView('objective');
@@ -120,14 +117,14 @@ export default function Tests() {
 
   const finishObjective = () => {
     if (objResult) return;
-    const result = gradeObjective(objAnswersRef.current);
+    const result = gradeObjectivePaper(objectiveQuestions, objAnswersRef.current);
     const xp = result.correct * 2 + (result.percent >= 70 ? 20 : 0);
     setObjResult(result);
     setObjXp(xp);
     if (xp) addXp(xp);
     saveAttempt({
       type: 'objective',
-      label: objectiveTestMeta.title,
+      label: `${paper.short} · Objective test`,
       score: result.score,
       max: result.max,
       percent: result.percent,
@@ -155,7 +152,7 @@ export default function Tests() {
 
   const startSubjective = () => {
     setSubAnswers({});
-    setSubTime(subjectiveTestMeta.minutes * 60);
+    setSubTime(paper.subjectiveMinutes * 60);
     setSubResult(null);
     setSubXp(0);
     setOcr({});
@@ -166,14 +163,14 @@ export default function Tests() {
 
   const finishSubjective = () => {
     if (subResult) return;
-    const result = gradeSubjective(subAnswersRef.current);
+    const result = gradeSubjectivePaper(subjectiveSections, subjectiveQuestions, subAnswersRef.current);
     const xp = Math.round(result.score);
     setSubResult(result);
     setSubXp(xp);
     if (xp) addXp(xp);
     saveAttempt({
       type: 'subjective',
-      label: subjectiveTestMeta.title,
+      label: `${paper.short} · Written test`,
       score: result.score,
       max: result.max,
       percent: result.percent,
@@ -234,9 +231,9 @@ export default function Tests() {
   const header = (
     <AnimatedContent trigger="mount" distance={16} duration={0.55}>
       <PageHeader
-        eyebrow="CBSE AI 417 · Real papers"
+        eyebrow={`CBSE Class 10 · ${paper.label}`}
         title="Test Centre"
-        desc="Objective and written tests built from the official CBSE Class 10 AI 417 sample papers 2026-27 and 2025-26, with answers from the marking scheme."
+        desc="Objective and written tests built from the official CBSE Class 10 sample papers, with answers from the marking scheme."
       >
         <Badge tone="warning">
           <Flame size={13} /> {Number(prefs.xp || 0)} XP
@@ -251,6 +248,32 @@ export default function Tests() {
         <>
           {header}
 
+          {/* Subject picker */}
+          <AnimatedContent trigger="mount" distance={16} duration={0.55} delay={0.04}>
+            <div className="mb-6 rounded-[22px] border border-line bg-surface p-2" role="tablist" aria-label="Choose subject">
+              <div className="flex flex-wrap gap-1.5">
+                {testSubjects.map(s => {
+                  const on = s.id === paper.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => setSubjectId(s.id)}
+                      className={`pp-focus inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-[13.5px] font-bold transition-colors sm:flex-none ${
+                        on ? 'bg-primary text-on-primary' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
+                      }`}
+                    >
+                      {s.name}
+                      <span className={`text-[11px] font-semibold ${on ? 'opacity-75' : 'text-ink-3'}`}>{s.code}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </AnimatedContent>
+
           {/* Hero */}
           <AnimatedContent trigger="mount" distance={18} duration={0.6}>
             <section className="pp-test-hero relative overflow-hidden rounded-[26px] p-7 text-white sm:p-9">
@@ -258,7 +281,12 @@ export default function Tests() {
               <span className="pp-test-orb pp-test-orb-b" aria-hidden="true" />
               <div className="relative z-10 max-w-[700px]">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white/85">
-                  <ShinyText text="Official CBSE SQP 2026-27 + 2025-26" color="#cfe4ff" shineColor="#ffffff" speed={3} />
+                  <ShinyText
+                    text={`Official ${paper.papers.join(' + ')} · ${paper.name}`}
+                    color="#cfe4ff"
+                    shineColor="#ffffff"
+                    speed={3}
+                  />
                 </p>
                 <h2 className="mt-3 font-display text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-[44px]">
                   <BlurText text="Practice the real paper." delay={80} duration={0.7} trigger="load" />
@@ -336,8 +364,8 @@ export default function Tests() {
                       Objective Test
                     </h3>
                     <p className="mt-2.5 max-w-[520px] text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">
-                      20 real CBSE objective questions from 2026-27 and 2025-26 sample papers. One mark each, no
-                      negative marking.
+                      {objectiveQuestions.length} real CBSE objective questions for {paper.label} (
+                      {paper.papers.join(' and ')}). One mark each, no negative marking.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13.5px] font-semibold text-ink-2">
                       <span className="inline-flex items-center gap-2">
@@ -382,14 +410,14 @@ export default function Tests() {
                       <IconTile tone="tertiary">
                         <PenLine size={24} />
                       </IconTile>
-                      <Badge tone="tertiary">60 marks · 20 questions</Badge>
+                      <Badge tone="tertiary">60 marks · {subjectiveQuestions.length} questions</Badge>
                     </div>
                     <h3 className="mt-6 font-display text-[30px] font-extrabold leading-tight text-ink lg:text-[34px]">
                       Board Pattern Test
                     </h3>
                     <p className="mt-2.5 max-w-[540px] text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">
-                      Full written paper from the CBSE sample papers: Employability Skills, short answers and case
-                      studies. Type your answer or scan your handwritten page.
+                      Full written paper from the CBSE sample paper for {paper.label}. Type your answer or scan your
+                      handwritten page.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13.5px] font-semibold text-ink-2">
                       <span className="inline-flex items-center gap-2">
@@ -420,24 +448,19 @@ export default function Tests() {
               <Card className="h-full p-6">
                 <SectionHead
                   title="Where the questions come from"
-                  desc="Real CBSE Class 10 Artificial Intelligence (417) sample papers and marking schemes."
+                  desc={`Real CBSE Class 10 ${paper.label} sample papers and marking schemes.`}
                   action={<Badge tone="success">Official source</Badge>}
                 />
                 <ul className="flex flex-col gap-3 text-[13px] leading-relaxed text-ink-2">
-                  <li className="flex gap-2.5">
-                    <Target size={15} className="mt-0.5 shrink-0 text-primary" />
-                    <span>
-                      <strong className="font-semibold text-ink">Session 2026-27:</strong> CBSE SQP and marking scheme
-                      for AI 417 (Class X).
-                    </span>
-                  </li>
-                  <li className="flex gap-2.5">
-                    <Target size={15} className="mt-0.5 shrink-0 text-tertiary" />
-                    <span>
-                      <strong className="font-semibold text-ink">Session 2025-26:</strong> CBSE SQP and marking scheme
-                      for AI 417 (Class X).
-                    </span>
-                  </li>
+                  {paper.papers.map((p, i) => (
+                    <li key={p} className="flex gap-2.5">
+                      <Target size={15} className={`mt-0.5 shrink-0 ${i === 0 ? 'text-primary' : 'text-tertiary'}`} />
+                      <span>
+                        <strong className="font-semibold text-ink">{p}:</strong> CBSE sample question paper and marking
+                        scheme for {paper.label} (Class X).
+                      </span>
+                    </li>
+                  ))}
                   <li className="flex gap-2.5">
                     <Check size={15} className="mt-0.5 shrink-0 text-success" />
                     <span>
@@ -649,7 +672,7 @@ export default function Tests() {
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-primary-soft text-on-primary-soft">
               <Trophy size={28} />
             </div>
-            <p className="pp-eyebrow mt-5">Objective test complete</p>
+            <p className="pp-eyebrow mt-5">{paper.short} · Objective test complete</p>
             <h2 className="mt-2 font-display text-[40px] font-extrabold text-ink">
               <CountUp value={objResult.score} className="pp-display-num" /> / {objResult.max}
             </h2>
@@ -756,10 +779,12 @@ export default function Tests() {
 
           <Card className="mb-5 flex flex-wrap items-center justify-between gap-3 p-5">
             <div>
-              <p className="text-[14px] font-bold text-ink">Board Pattern Test · 60 marks</p>
+              <p className="text-[14px] font-bold text-ink">
+                {paper.short} · Board Pattern Test · 60 marks
+              </p>
               <p className="mt-0.5 text-[12.5px] text-ink-2">
-                20 questions from CBSE SQP 2026-27 and 2025-26. Type your answer or upload a photo of your handwritten
-                page.
+                {subjectiveQuestions.length} questions from {paper.papers.join(' and ')}. Type your answer or upload a
+                photo of your handwritten page.
               </p>
             </div>
             <button type="button" onClick={finishSubjective} className="pp-duo-btn is-primary min-h-[44px]">
@@ -774,7 +799,7 @@ export default function Tests() {
                   <h2 className="text-[19px] font-bold text-ink">{sec.name}</h2>
                   <p className="mt-0.5 text-[12.5px] text-ink-2">{sec.note}</p>
                 </div>
-                <Badge tone={sec.id === 'A' ? 'primary' : sec.id === 'B' ? 'tertiary' : 'warning'}>
+                <Badge tone={sectionTones[subjectiveSections.indexOf(sec) % sectionTones.length]}>
                   {sec.marks} marks
                 </Badge>
               </div>
@@ -891,7 +916,7 @@ export default function Tests() {
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-tertiary-soft text-on-tertiary-soft">
               <FileCheck2 size={28} />
             </div>
-            <p className="pp-eyebrow mt-5">Board pattern test complete</p>
+            <p className="pp-eyebrow mt-5">{paper.short} · Board pattern test complete</p>
             <h2 className="mt-2 font-display text-[40px] font-extrabold text-ink">
               <CountUp value={subResult.score} className="pp-display-num" /> / {subResult.max}
             </h2>
@@ -920,8 +945,8 @@ export default function Tests() {
             </div>
           </Card>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {subResult.bySection.map(sec => (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {subResult.bySection.map((sec, i) => (
               <Card key={sec.id} className="p-5">
                 <p className="text-[12px] font-bold uppercase tracking-wide text-ink-3">Section {sec.id}</p>
                 <p className="mt-1 text-[15px] font-bold text-ink">{sec.name.split('·')[1]}</p>
@@ -932,7 +957,7 @@ export default function Tests() {
                   <ProgressBar
                     value={sec.scored}
                     max={sec.marks}
-                    tone={sec.id === 'A' ? 'primary' : sec.id === 'B' ? 'tertiary' : 'warning'}
+                    tone={sectionTones[i % sectionTones.length]}
                   />
                 </div>
                 <p className="mt-2 text-[11.5px] text-ink-3">
