@@ -311,9 +311,11 @@ export default function Tests() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <AnimatedContent trigger="mount" distance={20} duration={0.6} delay={0.08}>
               <TiltedCard
-                containerHeight="366px"
-                imageHeight="366px"
-                radius={24}
+                containerWidth="100%"
+                containerHeight="452px"
+                imageWidth="100%"
+                imageHeight="452px"
+                radius={28}
                 rotateAmplitude={7}
                 scaleOnHover={1.02}
                 glare={0.35}
@@ -324,34 +326,34 @@ export default function Tests() {
                 <div className="pp-test-face">
                   <span className="pp-test-face-glow pp-test-face-glow-blue" aria-hidden="true" />
                   <div className="relative z-10 flex h-full flex-col">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-4">
                       <IconTile tone="primary">
-                        <ListChecks size={20} />
+                        <ListChecks size={24} />
                       </IconTile>
                       <Badge tone="primary">20 questions · 20 marks</Badge>
                     </div>
-                    <h3 className="mt-4 font-display text-[24px] font-extrabold leading-tight text-ink">
+                    <h3 className="mt-6 font-display text-[30px] font-extrabold leading-tight text-ink lg:text-[34px]">
                       Objective Test
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">
+                    <p className="mt-2.5 max-w-[520px] text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">
                       20 real CBSE objective questions from 2026-27 and 2025-26 sample papers. One mark each, no
                       negative marking.
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-3 text-[12px] font-semibold text-ink-2">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Timer size={14} className="text-primary" /> 20 minutes
+                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13.5px] font-semibold text-ink-2">
+                      <span className="inline-flex items-center gap-2">
+                        <Timer size={16} className="text-primary" /> 20 minutes
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <CheckCircle2 size={14} className="text-success" /> Auto-checked
+                      <span className="inline-flex items-center gap-2">
+                        <CheckCircle2 size={16} className="text-success" /> Auto-checked
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Sparkles size={14} className="text-warning" /> +2 XP per correct answer
+                      <span className="inline-flex items-center gap-2">
+                        <Sparkles size={16} className="text-warning" /> +2 XP per correct answer
                       </span>
                     </div>
-                    <div className="mt-auto flex items-center justify-between pt-5">
-                      <span className="min-w-0 text-[12px] font-semibold text-ink-3">Instant score + answer key</span>
-                      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[13px] font-bold text-on-primary">
-                        Start test <ArrowRight size={15} />
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                      <span className="min-w-0 text-[13.5px] font-semibold text-ink-3">Instant score + answer key</span>
+                      <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 text-[15px] font-bold text-on-primary">
+                        Start test <ArrowRight size={17} />
                       </span>
                     </div>
                   </div>
@@ -361,9 +363,11 @@ export default function Tests() {
 
             <AnimatedContent trigger="mount" distance={20} duration={0.6} delay={0.14}>
               <TiltedCard
-                containerHeight="366px"
-                imageHeight="366px"
-                radius={24}
+                containerWidth="100%"
+                containerHeight="452px"
+                imageWidth="100%"
+                imageHeight="452px"
+                radius={28}
                 rotateAmplitude={7}
                 scaleOnHover={1.02}
                 glare={0.35}
@@ -374,34 +378,34 @@ export default function Tests() {
                 <div className="pp-test-face">
                   <span className="pp-test-face-glow pp-test-face-glow-violet" aria-hidden="true" />
                   <div className="relative z-10 flex h-full flex-col">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-4">
                       <IconTile tone="tertiary">
-                        <PenLine size={20} />
+                        <PenLine size={24} />
                       </IconTile>
                       <Badge tone="tertiary">60 marks · 20 questions</Badge>
                     </div>
-                    <h3 className="mt-4 font-display text-[24px] font-extrabold leading-tight text-ink">
+                    <h3 className="mt-6 font-display text-[30px] font-extrabold leading-tight text-ink lg:text-[34px]">
                       Board Pattern Test
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">
+                    <p className="mt-2.5 max-w-[540px] text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">
                       Full written paper from the CBSE sample papers: Employability Skills, short answers and case
                       studies. Type your answer or scan your handwritten page.
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-3 text-[12px] font-semibold text-ink-2">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Timer size={14} className="text-tertiary" /> 2 h 30 min
+                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13.5px] font-semibold text-ink-2">
+                      <span className="inline-flex items-center gap-2">
+                        <Timer size={16} className="text-tertiary" /> 2 h 30 min
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <ScanText size={14} className="text-success" /> Scan image to text
+                      <span className="inline-flex items-center gap-2">
+                        <ScanText size={16} className="text-success" /> Scan image to text
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <FileCheck2 size={14} className="text-warning" /> Marking scheme check
+                      <span className="inline-flex items-center gap-2">
+                        <FileCheck2 size={16} className="text-warning" /> Marking scheme check
                       </span>
                     </div>
-                    <div className="mt-auto flex items-center justify-between pt-5">
-                      <span className="min-w-0 text-[12px] font-semibold text-ink-3">Type or scan · edit before submit</span>
-                      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-bg">
-                        Start test <ArrowRight size={15} />
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                      <span className="min-w-0 text-[13.5px] font-semibold text-ink-3">Type or scan · edit before submit</span>
+                      <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[15px] font-bold text-bg">
+                        Start test <ArrowRight size={17} />
                       </span>
                     </div>
                   </div>
