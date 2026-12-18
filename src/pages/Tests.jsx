@@ -23,11 +23,7 @@ import {
   X
 } from 'lucide-react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
-import ShinyText from '../components/reactbits/ShinyText';
-import BlurText from '../components/reactbits/BlurText';
 import TiltedCard from '../components/reactbits/TiltedCard';
-import ClickSpark from '../components/reactbits/ClickSpark';
-import StarBorder from '../components/reactbits/StarBorder';
 import CountUp from '../components/CountUp';
 import { usePrefs } from '../prefs';
 import { getSubject, gradeObjectivePaper, gradeSubjectivePaper, sectionTones, testSubjects } from '../lib/testSubjects';
@@ -243,7 +239,7 @@ export default function Tests() {
   );
 
   return (
-    <ClickSpark sparkColor="#2966ff" sparkSize={10} sparkRadius={26} sparkCount={8} className="pp-test-root">
+    <div className="pp-test-root">
       {view === 'home' && (
         <>
           {header}
@@ -281,15 +277,10 @@ export default function Tests() {
               <span className="pp-test-orb pp-test-orb-b" aria-hidden="true" />
               <div className="relative z-10 max-w-[700px]">
                 <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85">
-                  <ShinyText
-                    text={`Official ${paper.papers.join(' + ')} · ${paper.name}`}
-                    color="#cfe4ff"
-                    shineColor="#ffffff"
-                    speed={3}
-                  />
+                  {`Official ${paper.papers.join(' + ')} · ${paper.name}`}
                 </p>
                 <h2 className="mt-3 font-display text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-[44px]">
-                  <BlurText text="Practice the real paper." delay={80} duration={0.7} trigger="load" />
+                  Practice the real paper.
                 </h2>
                 <p className="mt-3 max-w-[560px] text-[14.5px] leading-relaxed text-white/85">
                   Every question comes from a real CBSE sample paper. Check your answers against the official marking
@@ -302,34 +293,20 @@ export default function Tests() {
                   <span className="pp-test-chip">Marking scheme feedback</span>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <StarBorder
-                    as="button"
+                  <button
                     type="button"
-                    theme="dark"
-                    color="#ffe6a3"
-                    trailColor="#ffd166"
-                    backgroundColor="rgba(255,255,255,0.95)"
-                    textColor="#123a7a"
-                    borderColor="rgba(255,255,255,0.35)"
-                    radius={999}
                     onClick={startObjective}
+                    className="pp-focus inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#16244d] transition-colors hover:bg-[#f1efe9]"
                   >
                     <ListChecks size={16} /> Start objective test
-                  </StarBorder>
-                  <StarBorder
-                    as="button"
+                  </button>
+                  <button
                     type="button"
-                    theme="dark"
-                    color="#ffffff"
-                    trailColor="#8be8ff"
-                    backgroundColor="rgba(255,255,255,0.12)"
-                    textColor="#ffffff"
-                    borderColor="rgba(255,255,255,0.3)"
-                    radius={999}
                     onClick={startSubjective}
+                    className="pp-focus inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"
                   >
                     <PenLine size={16} /> Start 60-mark test
-                  </StarBorder>
+                  </button>
                 </div>
               </div>
             </section>
@@ -344,15 +321,14 @@ export default function Tests() {
                 imageWidth="100%"
                 imageHeight="452px"
                 radius={28}
-                rotateAmplitude={7}
-                scaleOnHover={1.02}
-                glare={0.35}
-                shadow={0.25}
+                rotateAmplitude={0}
+                scaleOnHover={1}
+                glare={0}
+                shadow={0.1}
                 className="pp-test-tilt"
                 onClick={startObjective}
               >
                 <div className="pp-test-face">
-                  <span className="pp-test-face-glow pp-test-face-glow-blue" aria-hidden="true" />
                   <div className="relative z-10 flex h-full flex-col">
                     <div className="flex items-start justify-between gap-4">
                       <IconTile tone="primary">
@@ -396,15 +372,14 @@ export default function Tests() {
                 imageWidth="100%"
                 imageHeight="452px"
                 radius={28}
-                rotateAmplitude={7}
-                scaleOnHover={1.02}
-                glare={0.35}
-                shadow={0.25}
+                rotateAmplitude={0}
+                scaleOnHover={1}
+                glare={0}
+                shadow={0.1}
                 className="pp-test-tilt"
                 onClick={startSubjective}
               >
                 <div className="pp-test-face">
-                  <span className="pp-test-face-glow pp-test-face-glow-violet" aria-hidden="true" />
                   <div className="relative z-10 flex h-full flex-col">
                     <div className="flex items-start justify-between gap-4">
                       <IconTile tone="tertiary">
@@ -1031,6 +1006,6 @@ export default function Tests() {
           </div>
         </div>
       )}
-    </ClickSpark>
+    </div>
   );
 }

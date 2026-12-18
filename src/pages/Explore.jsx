@@ -109,7 +109,7 @@ export default function Explore() {
               <input
                 value={q}
                 onChange={e => setQ(e.target.value)}
-                placeholder="Search NEET & JEE questions, tests, videos"
+                placeholder="Search questions, tests and videos"
                 aria-label="Search question bank"
                 className="pp-focus h-12 w-full rounded-2xl border border-line bg-surface-2 pl-11 pr-4 text-[14px] text-ink placeholder:text-ink-3"
               />

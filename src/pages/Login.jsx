@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Lock, Mail, Star } from 'lucide-react';
+import { ArrowRight, Lock, Mail } from 'lucide-react';
 import Mascot from '../components/Mascot';
-import { isChristmasSeason } from '../lib/festive';
+import Snowfall from '../components/Snowfall';
+import BrandLogo from '../components/BrandLogo';
 import { useAuth } from '../auth';
 import { usePrefs } from '../prefs';
 
@@ -32,16 +33,13 @@ function GoogleMark() {
 function Brand({ dark = false }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="relative grid h-10 w-10 place-items-center rounded-[13px] bg-primary font-display text-[20px] font-extrabold text-on-primary">
-        S
-        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-bg bg-secondary" />
-      </span>
+      <BrandLogo size={40} className="shrink-0" />
       <div>
         <p className={`font-display text-[19px] font-bold leading-none tracking-tight ${dark ? 'text-white' : 'text-ink'}`}>
           SankalpPrep
         </p>
-        <p className={`mt-1 text-[11.5px] font-medium ${dark ? 'text-[#9fb2e6]' : 'text-ink-3'}`}>
-          Class 10 · AI 417 · NEET · JEE
+                  <p className={`mt-1 text-[11.5px] font-medium ${dark ? 'text-[#a7a49c]' : 'text-ink-3'}`}>
+          Class 10 CBSE board practice
         </p>
       </div>
     </div>
@@ -182,6 +180,7 @@ export default function Login() {
 
   return (
     <div className="pp-auth min-h-screen lg:grid lg:grid-cols-[1.05fr_0.95fr]">
+      <Snowfall />
       {/* Left: night study scene with the mascot */}
       <aside className="pp-auth-scene relative hidden overflow-hidden p-10 lg:flex lg:flex-col xl:p-14">
         <div className="relative z-10">
@@ -190,24 +189,16 @@ export default function Login() {
 
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center text-center">
           <div className="relative">
-            <div className="pp-auth-glow" aria-hidden="true" />
-            <div className="pp-mascot-bob relative">
-              <Mascot size={300} />
-            </div>
+            <Mascot size={288} />
           </div>
           <h1 className="mt-6 max-w-[460px] font-display text-[38px] font-extrabold leading-[1.06] tracking-tight text-white xl:text-[46px]">
             One small promise,
             <br />
             every single day.
           </h1>
-          <p className="mt-4 max-w-[360px] text-[15px] leading-relaxed text-[#b9c8f2]">
+          <p className="mt-4 max-w-[360px] text-[15px] leading-relaxed text-[#b9b6ae]">
             Your plan, XP and ID card stay saved on every device.
           </p>
-          {isChristmasSeason() && (
-            <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#ffd98a]/30 bg-[#ffd98a]/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#ffd98a]">
-              <Star size={13} className="fill-[#ffd98a]" /> Merry Christmas from SankalpPrep
-            </p>
-          )}
         </div>
       </aside>
 
@@ -220,7 +211,7 @@ export default function Login() {
 
         <div className="w-full max-w-[400px]">
           <h2 className="font-display text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[32px]">
-            {mode === 'signup' ? 'Create your account' : 'Welcome back'}
+            {mode === 'signup' ? 'Create your account' : 'Sign in'}
           </h2>
           <p className="mt-1.5 text-[14px] text-ink-2">
             {mode === 'signup' ? 'Start your plan in under a minute.' : 'Sign in to pick up where you left off.'}

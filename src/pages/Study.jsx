@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import Spotlight from '../components/reactbits/SpotlightCard';
-import StarBorder from '../components/reactbits/StarBorder';
 import { useData } from '../dataContext';
 import { useTheme } from '../theme';
 import { Badge, Card, IconTile, PageHeader, SectionHead, difficultyTone } from '../components/ui';
@@ -44,27 +43,17 @@ export default function Study() {
       <AnimatedContent trigger="mount" distance={16} duration={0.55}>
         <PageHeader
           eyebrow={`${today.day}, ${today.date}`}
-          title={`Good evening, ${student.firstName}`}
-          desc="Three sessions left today. Your next live test starts at 6 PM — keep the 18-day streak going."
+          title="Study plan"
+          desc="Three sessions left today. Your next live test starts at 6 PM."
         >
-          <StarBorder
-            as="button"
+          <button
             type="button"
             onClick={() => navigate('/doubts')}
-            theme={theme}
-            color="#2966ff"
-            trailColor="#2966ff"
-            backgroundColor="var(--surface)"
-            textColor="var(--ink)"
-            borderColor="var(--line)"
-            radius={999}
-            duration={3.5}
-            hover="brighten"
-            className="!px-4 !py-2 !text-[13px] !font-semibold"
+            className="pp-focus inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-primary"
           >
             <MessageCircle size={15} />
             Ask a doubt
-          </StarBorder>
+          </button>
         </PageHeader>
       </AnimatedContent>
 
@@ -86,29 +75,24 @@ export default function Study() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="relative min-h-[220px] overflow-hidden rounded-[20px] bg-primary p-7 text-on-primary shadow-[var(--shadow)]">
-            <span className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-white/10" />
-            <span className="pointer-events-none absolute -right-2 top-14 h-36 w-36 rounded-full border border-white/20" />
-            <span className="pointer-events-none absolute -bottom-7 right-8 select-none font-display text-[64px] font-extrabold leading-none text-white/15">
-              18:00
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11.5px] font-semibold">
+          <div className="pp-card flex min-h-[220px] flex-col p-7">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[11.5px] font-semibold text-on-primary-soft">
               <Radio size={13} />
               {study.liveTests[0].time} · Live
             </span>
-            <h3 className="mt-4 max-w-[340px] text-[25px] font-bold leading-[1.12]">
+            <h3 className="mt-4 max-w-[340px] text-[25px] font-bold leading-[1.12] text-ink">
               {study.liveTests[0].title}
             </h3>
-            <p className="mt-2 text-[13.5px] opacity-80">{study.liveTests[0].meta}</p>
-            <div className="relative mt-5 flex items-center gap-3">
+            <p className="mt-2 text-[13.5px] text-ink-2">{study.liveTests[0].meta}</p>
+            <div className="relative mt-auto flex flex-wrap items-center gap-3 pt-5">
               <button
                 type="button"
                 onClick={() => navigate('/test-history')}
-                className="pp-focus rounded-full bg-on-primary px-5 py-2.5 text-[13px] font-bold text-primary transition-transform hover:-translate-y-0.5"
+                className="pp-focus rounded-full bg-primary px-5 py-2.5 text-[13px] font-bold text-on-primary transition-opacity hover:opacity-90"
               >
                 View test series
               </button>
-              <span className="text-[12.5px] font-medium opacity-80">3 hours · 720 marks</span>
+              <span className="text-[12.5px] font-medium text-ink-2">3 hours · 720 marks</span>
             </div>
           </div>
 

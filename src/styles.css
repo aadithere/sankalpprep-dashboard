@@ -1,72 +1,72 @@
 @import 'tailwindcss';
 
 :root {
-  --bg: #f2f7ff;
-  --surface: #fdfeff;
-  --surface-2: #e6eeff;
-  --surface-3: #d6e2f9;
-  --ink: #162137;
-  --ink-2: #565f70;
-  --ink-3: #8a919f;
-  --line: #d5ddec;
-  --line-2: #e5ebf8;
-  --primary: #2966ff;
-  --primary-soft: #dde9ff;
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #eeede8;
+  --surface-3: #e2e0d9;
+  --ink: #1b1b19;
+  --ink-2: #56544e;
+  --ink-3: #86837b;
+  --line: #e3e1da;
+  --line-2: #edece6;
+  --primary: #1f4fd8;
+  --primary-soft: #e4eafb;
   --on-primary: #ffffff;
-  --on-primary-soft: #002ec7;
-  --secondary: #ff8c67;
-  --secondary-soft: #ffe1d7;
-  --on-secondary-soft: #842800;
-  --tertiary: #00aab6;
-  --tertiary-soft: #baf5fb;
-  --on-tertiary-soft: #00565d;
-  --success: #217b44;
-  --success-soft: #d6f8de;
-  --warning: #ab6c00;
-  --warning-soft: #ffebcb;
-  --danger: #be423f;
-  --danger-soft: #ffe8e5;
-  --art-1: #b3ccff;
-  --art-2: #ffc1ad;
-  --art-3: #8bdce4;
-  --art-4: #dbc7f8;
-  --shadow: 0 1px 2px rgba(22, 33, 55, 0.04), 0 16px 36px -24px rgba(22, 33, 55, 0.18);
-  --grid-line: rgba(22, 33, 55, 0.035);
+  --on-primary-soft: #1a3ea8;
+  --secondary: #b4522a;
+  --secondary-soft: #f9e6dc;
+  --on-secondary-soft: #7a3010;
+  --tertiary: #0d7a8a;
+  --tertiary-soft: #d9f0f3;
+  --on-tertiary-soft: #0a4f59;
+  --success: #1f7a44;
+  --success-soft: #dcf1e2;
+  --warning: #8f5f00;
+  --warning-soft: #f7ebd2;
+  --danger: #b3322e;
+  --danger-soft: #fae4e2;
+  --art-1: #c9d6f2;
+  --art-2: #f2cdbd;
+  --art-3: #bfe3e6;
+  --art-4: #ddd2ee;
+  --shadow: 0 1px 2px rgba(27, 27, 25, 0.04), 0 10px 24px -20px rgba(27, 27, 25, 0.2);
+  --grid-line: rgba(27, 27, 25, 0.03);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0c1833;
-  --surface: #12203e;
-  --surface-2: #1b2b4c;
-  --surface-3: #24365b;
-  --ink: #eff4fc;
-  --ink-2: #b0bcd3;
-  --ink-3: #828c9e;
-  --line: #32405b;
-  --line-2: #23304a;
-  --primary: #80a9ff;
-  --primary-soft: #283c68;
-  --on-primary: #0b1c45;
-  --on-primary-soft: #ccddff;
-  --secondary: #ffa88b;
-  --secondary-soft: #583225;
-  --on-secondary-soft: #ffc9b8;
-  --tertiary: #00c8d6;
-  --tertiary-soft: #04474c;
-  --on-tertiary-soft: #80ebf5;
-  --success: #77cc90;
-  --success-soft: #24412c;
-  --warning: #f5bb5c;
-  --warning-soft: #4c371d;
-  --danger: #fc827a;
-  --danger-soft: #542c29;
-  --art-1: #354a77;
-  --art-2: #703b29;
-  --art-3: #005157;
-  --art-4: #4f3d65;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 18px 40px -24px rgba(0, 0, 0, 0.55);
-  --grid-line: rgba(239, 244, 252, 0.035);
+  --bg: #141413;
+  --surface: #1d1d1b;
+  --surface-2: #262623;
+  --surface-3: #31302c;
+  --ink: #f3f2ed;
+  --ink-2: #b9b6ae;
+  --ink-3: #8d8a82;
+  --line: #34332f;
+  --line-2: #2a2a27;
+  --primary: #8fb0ff;
+  --primary-soft: #253252;
+  --on-primary: #0d1a3a;
+  --on-primary-soft: #cfdcff;
+  --secondary: #f0a27f;
+  --secondary-soft: #4a2f22;
+  --on-secondary-soft: #ffc9b3;
+  --tertiary: #6fc9d6;
+  --tertiary-soft: #143f46;
+  --on-tertiary-soft: #a9e6ee;
+  --success: #7cc894;
+  --success-soft: #223d2a;
+  --warning: #e6b35e;
+  --warning-soft: #43331c;
+  --danger: #f08a83;
+  --danger-soft: #472826;
+  --art-1: #2c3a5c;
+  --art-2: #5a382b;
+  --art-3: #1d444a;
+  --art-4: #403654;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -22px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(243, 242, 237, 0.03);
   color-scheme: dark;
 }
 
@@ -116,10 +116,6 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
   color: var(--ink);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -142,7 +138,7 @@ h4 {
 .pp-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--shadow);
 }
 
@@ -243,10 +239,7 @@ html:active-view-transition *::after {
 
 /* ---------- onboarding (Duolingo-style steps) ---------- */
 .pp-onboard {
-  background:
-    radial-gradient(900px 520px at 88% -12%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
-    radial-gradient(720px 440px at -12% 18%, color-mix(in srgb, var(--tertiary) 14%, transparent), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 .pp-onboard-step {
   animation: pp-step-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -580,10 +573,10 @@ html:active-view-transition *::after {
 
 /* ---------- Foundation hero ---------- */
 .pp-foundation-hero {
-  background: linear-gradient(118deg, #3b2bb8 0%, #6b4ce6 42%, #a678f2 100%);
-  box-shadow: 0 24px 50px -28px rgba(70, 40, 180, 0.65);
+  background: #20201d;
 }
 .pp-foundation-watermark {
+  display: none;
   position: absolute;
   right: -1%;
   bottom: -18%;
@@ -874,12 +867,10 @@ html:active-view-transition *::after {
   background: var(--bg);
 }
 .pp-auth-scene {
-  background:
-    radial-gradient(560px 460px at 50% 36%, rgba(255, 176, 32, 0.22), transparent 70%),
-    radial-gradient(760px 520px at 88% 104%, rgba(63, 116, 255, 0.4), transparent 70%),
-    linear-gradient(160deg, #0c1633 0%, #13214a 55%, #1a2c63 100%);
+  background: #1c1b19;
 }
 .pp-auth-scene::before {
+  display: none;
   content: '';
   position: absolute;
   inset: 0;
@@ -891,6 +882,7 @@ html:active-view-transition *::after {
   pointer-events: none;
 }
 .pp-auth-glow {
+  display: none;
   position: absolute;
   top: 24px;
   left: 50%;
@@ -1052,10 +1044,10 @@ html:active-view-transition *::after {
 
 /* ---------- Test Centre ---------- */
 .pp-test-hero {
-  background: linear-gradient(118deg, #0f2f6b 0%, #1d5bbf 46%, #0f9aa8 100%);
-  box-shadow: 0 24px 50px -28px rgba(15, 47, 107, 0.65);
+  background: #20201d;
 }
 .pp-test-orb {
+  display: none;
   position: absolute;
   border-radius: 999px;
   pointer-events: none;
@@ -1096,6 +1088,7 @@ html:active-view-transition *::after {
   overflow: hidden;
 }
 .pp-test-face-glow {
+  display: none;
   position: absolute;
   width: 220px;
   height: 220px;

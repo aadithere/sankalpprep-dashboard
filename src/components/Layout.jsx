@@ -215,7 +215,7 @@ function Topbar({ theme, toggleTheme }) {
         <input
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="Search questions, tests, videos…"
+          placeholder="Search"
           aria-label="Search"
           className="pp-focus h-10 w-[240px] rounded-full border border-line bg-surface pl-10 pr-4 text-[13.5px] text-ink placeholder:text-ink-3 xl:w-[320px]"
         />
@@ -335,7 +335,7 @@ export default function Layout() {
           {loading ? <PageSkeleton path={location.pathname} /> : <Outlet />}
         </main>
         <footer className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pb-6 text-[12px] text-ink-3 md:px-10">
-          <span>SankalpPrep · Built for NEET &amp; JEE 2027 aspirants</span>
+          <span>SankalpPrep · CBSE Class 10 exam practice</span>
           <span>Demo data · v1.0</span>
         </footer>
       </div>
