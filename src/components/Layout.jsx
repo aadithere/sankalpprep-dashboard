@@ -57,15 +57,15 @@ const TITLES = {
 };
 
 const NOTIFICATIONS = [
-  { title: 'NEET Grand Test 04 starts at 6 PM', meta: 'Live today', dot: 'bg-primary' },
-  { title: 'Sankalp AI answered your doubt', meta: 'Ray optics · 2 h ago', dot: 'bg-tertiary' },
-  { title: 'Mock Test 09 result is out — 540/720', meta: 'Sunday, 13 Dec', dot: 'bg-secondary' }
+  { title: 'CBSE Class 10 Maths Mock Test 04 starts at 6 PM', meta: 'Live today', dot: 'bg-primary' },
+  { title: 'Sankalp AI answered your doubt', meta: 'Light · 2 h ago', dot: 'bg-tertiary' },
+  { title: 'Mock Test 09 result is out — 274/320', meta: 'Sunday, 13 Dec', dot: 'bg-secondary' }
 ];
 
 const SAVED = [
-  { title: 'Electrostatics Potential and Capacitance', meta: 'Question · Physics', to: '/review' },
-  { title: 'Rotational Motion Numericals', meta: 'Practice set · Physics', to: '/explore' },
-  { title: 'AIIMS Previous Year Paper 2025', meta: 'High yield · NEET', to: '/study' }
+  { title: 'Electricity · Series Circuits', meta: 'Question · Science', to: '/review' },
+  { title: 'Real Numbers: Board Question Bank', meta: 'Practice set · Mathematics', to: '/explore' },
+  { title: 'CBSE Class 10 Science Previous Year Paper 2025', meta: 'High yield · CBSE', to: '/study' }
 ];
 
 function Sidebar() {
@@ -166,7 +166,7 @@ function Topbar({ theme, toggleTheme }) {
       .map(p => p[0])
       .join('')
       .toUpperCase() || student.initials;
-  const trackLabel = prefs.track || 'NEET · JEE 2027';
+  const trackLabel = prefs.track || 'Class 10 Boards';
   const navigate = useNavigate();
   const location = useLocation();
   const [q, setQ] = useState('');

@@ -78,7 +78,7 @@ export default function QuestionReview() {
         <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.06} className="lg:col-span-8">
           <Card className="p-7">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="primary">Physics</Badge>
+              <Badge tone="primary">{q.meta.find(m => m.label === 'Subject')?.value || 'Science'}</Badge>
               <Badge tone="tertiary">Multiple Choice</Badge>
               <Badge tone="neutral">Numerical</Badge>
               <Badge tone="danger" className="ml-auto">

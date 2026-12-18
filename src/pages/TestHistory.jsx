@@ -9,7 +9,7 @@ import { useData } from '../dataContext';
 import { useTheme } from '../theme';
 import { Badge, Card, IconTile, PageHeader, ProgressBar, SectionHead, tone } from '../components/ui';
 
-const TABS = ['All Tests', 'NEET Pattern', 'JEE Pattern'];
+const TABS = ['All Tests', 'Mathematics', 'Science'];
 const statIcons = { sparkles: Sparkles, trophy: Trophy };
 
 export default function TestHistory() {
@@ -26,8 +26,7 @@ export default function TestHistory() {
   }, [breakdownKeys, mockKey]);
 
   const rows = useMemo(() => {
-    if (tab === 'NEET Pattern') return testHistory.tests.filter(t => t.pattern === 'NEET');
-    if (tab === 'JEE Pattern') return testHistory.tests.filter(t => t.pattern === 'JEE');
+    if (tab !== TABS[0]) return testHistory.tests.filter(t => t.pattern === tab);
     return testHistory.tests;
   }, [tab, testHistory]);
 
@@ -173,7 +172,7 @@ export default function TestHistory() {
                 <tr className="border-b border-line text-[11px] font-semibold text-ink-3">
                   <th className="py-3 pr-4 font-bold">Test</th>
                   <th className="px-4 py-3 font-bold">Date</th>
-                  <th className="px-4 py-3 font-bold">Pattern</th>
+                  <th className="px-4 py-3 font-bold">Subject</th>
                   <th className="px-4 py-3 font-bold">Score</th>
                   <th className="px-4 py-3 font-bold">Accuracy</th>
                   <th className="px-4 py-3 font-bold">Rank</th>
@@ -199,7 +198,7 @@ export default function TestHistory() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-4 text-[13px] text-ink-2">{t.date}</td>
                     <td className="px-4 py-4">
-                      <Badge tone={t.pattern === 'NEET' ? 'secondary' : 'primary'}>{t.pattern}</Badge>
+                      <Badge tone={t.pattern === 'Science' ? 'secondary' : 'primary'}>{t.pattern}</Badge>
                     </td>
                     <td className="whitespace-nowrap px-4 py-4">
                       <span className="pp-display-num text-[15px] font-bold text-ink">{t.score}</span>

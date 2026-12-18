@@ -10,9 +10,7 @@ import {
   Clock,
   Flame,
   GraduationCap,
-  Sparkles,
-  Target,
-  Zap
+  Sparkles
 } from 'lucide-react';
 import Mascot from '../components/Mascot';
 import { usePrefs } from '../prefs';
@@ -36,22 +34,6 @@ const TRACKS = [
     icon: GraduationCap,
     color: '#00aab6',
     subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English']
-  },
-  {
-    id: 'neet',
-    title: 'NEET',
-    sub: 'Medical entrance · 720 marks',
-    icon: Target,
-    color: '#217b44',
-    subjects: ['Physics', 'Chemistry', 'Botany', 'Zoology']
-  },
-  {
-    id: 'jee',
-    title: 'JEE',
-    sub: 'Engineering entrance · Main + Advanced',
-    icon: Zap,
-    color: '#ff8c67',
-    subjects: ['Physics', 'Chemistry', 'Mathematics']
   }
 ];
 

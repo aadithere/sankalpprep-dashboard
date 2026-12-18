@@ -7,7 +7,7 @@ import { aiChat, hasKey } from '../lib/ai';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Badge, Card, PageHeader } from '../components/ui';
 
-const subjectTone = { Physics: 'primary', Chemistry: 'tertiary', Mathematics: 'secondary' };
+const subjectTone = { Mathematics: 'primary', Science: 'tertiary', 'Social Science': 'success', English: 'secondary' };
 const suggestions = ['Explain with a diagram', 'Give a similar question', 'Share module notes'];
 
 const AI_COACH = { name: 'Sankalp AI', role: 'AI Doubt Coach · Replies in seconds', initials: 'AI' };

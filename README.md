@@ -1,6 +1,6 @@
 # SankalpPrep Dashboard
 
-Desktop web dashboard for **SankalpPrep**, a NEET & JEE 2027 study platform.
+Desktop web dashboard for **SankalpPrep**, a CBSE Class 10 board practice platform.
 Built with React 19, Vite, Tailwind CSS v4, GSAP, Lenis, React Bits components and Supabase.
 
 ## Pages
@@ -104,8 +104,7 @@ to bake the Supabase connection into the app builds.
 - **Onboarding**: let's-go → name → track (Class 10 Boards includes AI 417 as a subject) → session → subjects → daily minutes → level → AI plan. Session sets the exam countdown from the announced date:
   - CBSE Class 10 2027: 16 Feb – 9 Mar 2027
   - CBSE Class 12 2027: 16 Feb – 9 Apr 2027
-  - JEE Main 2027: Session 1 from 20 Jan 2027
-  - NEET 2027 and next-year sessions: shown as "Date not announced" with expected month
+  - Next-year sessions: shown as "Date not announced" with expected month
 - **ID card**: shown inside Profile (not only in the modal). It flips to a back side with roll number, session, subjects, XP and email. Students can upload their own photo and pick one of five card colours.
 - **Repeat questions + quiz**: `/quiz` builds 6 questions from AI 417 repeat topics. With an AI key, an open-source model (OpenRouter) writes fresh questions; without a key, the built-in bank is used. `/foundation` has an AI analysis button for the repeat radar.
 - **XP + leaderboard**: +50 XP for finishing onboarding, +15 to +30 XP for plan tasks, +10 XP per correct quiz answer, +15 XP quiz bonus, +2 XP per correct objective test answer (+20 bonus at 70%), +1 XP per written test mark. `/leaderboard` combines real profiles with seeded demo peers.

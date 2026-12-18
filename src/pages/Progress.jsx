@@ -16,6 +16,9 @@ export default function Progress() {
   const { data } = useData();
   const { progress } = data;
   const mock = progress.latestMock;
+  const series = progress.scoreSeries;
+  const prev = series.length > 1 ? series[series.length - 2] : null;
+  const delta = prev ? mock.total - prev.score : 0;
   const spotlightVars = {
     '--spotlight-card-surface': 'var(--surface)',
     '--spotlight-card-border': 'var(--line)',
@@ -69,7 +72,7 @@ export default function Progress() {
                 <p className="mt-1 text-[13px] font-medium text-ink-2">Overall mock score</p>
               </div>
               <Badge tone="success" className="!px-3 !py-1.5 !text-[12.5px]">
-                <TrendingUp size={14} /> +35 vs Mock 08
+                <TrendingUp size={14} /> {delta >= 0 ? '+' : ''}{delta} vs {prev?.label || 'last mock'}
               </Badge>
             </div>
 
@@ -129,8 +132,8 @@ export default function Progress() {
           <Card className="h-full p-6">
             <SectionHead
               title="Mock test score progression"
-              desc="Last 9 full-length mocks · out of 720"
-              action={<Badge tone="primary">+45 pts since Test 05</Badge>}
+              desc="Last 9 full-length mocks · out of 320"
+              action={<Badge tone="primary">+23 pts since Mock 05</Badge>}
             />
             <LineChart data={progress.scoreSeries} height={280} />
           </Card>

@@ -18,7 +18,7 @@ import { useData } from '../dataContext';
 import { useTheme } from '../theme';
 import { Badge, Card, IconTile, PageHeader, SectionHead, difficultyTone } from '../components/ui';
 
-const subjectTone = { Physics: 'primary', Chemistry: 'tertiary', Mathematics: 'secondary' };
+const subjectTone = { Mathematics: 'primary', Science: 'tertiary' };
 
 export default function Study() {
   const navigate = useNavigate();
@@ -61,7 +61,7 @@ export default function Study() {
         <div className="mb-2">
           <SectionHead
             title="Live today"
-            desc="Rank Booster Mock Series · join from any device"
+            desc="CBSE Board Mock Series · join from any device"
             action={
               <button
                 type="button"
@@ -92,7 +92,7 @@ export default function Study() {
               >
                 View test series
               </button>
-              <span className="text-[12.5px] font-medium text-ink-2">3 hours · 720 marks</span>
+              <span className="text-[12.5px] font-medium text-ink-2">3 hours · 80 marks</span>
             </div>
           </div>
 
@@ -143,13 +143,13 @@ export default function Study() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-[16px] font-bold text-ink">High yield · {study.highYield.title}</h3>
-              <Badge tone="secondary">NEET</Badge>
+              <Badge tone="secondary">CBSE</Badge>
             </div>
             <p className="mt-1 text-[13px] text-ink-2">{study.highYield.note}</p>
           </div>
           <button
             type="button"
-            onClick={() => navigate('/explore?q=AIIMS')}
+            onClick={() => navigate('/explore?q=CBSE')}
             className="pp-focus inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
           >
             Open paper <ChevronRight size={15} />

@@ -62,9 +62,7 @@ export default function Explore() {
     () =>
       explore.tests.filter(t => {
         const matchQ = !query || `${t.title} ${t.subtitle} ${t.extra}`.toLowerCase().includes(query);
-        const matchSubject =
-          subject === 'All' ||
-          (subject === 'Mathematics' ? t.pattern === 'JEE' : ['Botany', 'Zoology'].includes(subject) ? t.pattern === 'NEET' : true);
+        const matchSubject = subject === 'All' || t.pattern === subject;
         return matchQ && matchSubject;
       }),
     [query, subject, explore]
@@ -97,7 +95,7 @@ export default function Explore() {
         <PageHeader
           eyebrow="Question bank & mock tests"
           title="Explore"
-          desc="Search NEET and JEE questions, practice sets, previous year papers and full-length mock tests."
+          desc="Search CBSE Class 10 questions, practice sets, previous year papers and full-length mock tests."
         />
       </AnimatedContent>
 
@@ -279,12 +277,12 @@ export default function Explore() {
                       onClick={() => navigate('/test-history')}
                       className="pp-card pp-focus group flex h-full items-start gap-4 p-5 text-left transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary"
                     >
-                      <IconTile tone={t.pattern === 'NEET' ? 'secondary' : 'primary'} className="!h-12 !w-12">
+                      <IconTile tone={t.pattern === 'Science' ? 'secondary' : 'primary'} className="!h-12 !w-12">
                         <Trophy size={21} />
                       </IconTile>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge tone={t.pattern === 'NEET' ? 'secondary' : 'primary'}>{t.pattern}</Badge>
+                          <Badge tone={t.pattern === 'Science' ? 'secondary' : 'primary'}>{t.pattern}</Badge>
                           <span className="text-[12px] font-medium text-ink-3">
                             {String(t.extra || '').replace(/Expert Faculty|Active Faculty|Faculty/g, 'AI Powered')}
                           </span>

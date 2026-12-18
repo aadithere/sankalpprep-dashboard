@@ -49,7 +49,7 @@ create table if not exists public.mock_tests (
   name text not null,
   label text not null,
   series text,
-  pattern text not null check (pattern in ('NEET', 'JEE')),
+  pattern text not null check (pattern in ('Mathematics', 'Science', 'Social Science', 'English', 'Hindi', 'AI 417')),
   taken_on date not null,
   score int not null,
   max_score int not null,

@@ -1,10 +1,10 @@
 export const student = {
   name: 'Rahul Sharma',
   firstName: 'Rahul',
-  role: 'NEET and JEE 2027 Aspirant',
+  role: 'CBSE Class 10 Board Student',
   initials: 'RS',
-  targetExam: 'NEET and JEE 2027',
-  targetCollege: 'All India Institute of Medical Sciences Delhi',
+  targetExam: 'CBSE Class 10 Boards 2027',
+  targetCollege: 'Central Board of Secondary Education',
   language: 'English and Hindi Bilingual',
   scholarshipTier: 'Full Tuition Waiver for Economically Disadvantaged Scholars',
   cohort: '1,240 Enrolled Students Batch',
@@ -21,239 +21,255 @@ export const today = {
 export const study = {
   liveTests: [
     {
-      title: 'NEET Full Syllabus Grand Test 04',
-      meta: '720 Marks · 200 Questions',
+      title: 'CBSE Class 10 Maths Standard Mock Test 04',
+      meta: '80 Marks · 38 Questions',
       time: 'Starts 6 PM',
-      pattern: 'NEET',
+      pattern: 'Mathematics',
       featured: true
     },
     {
-      title: 'JEE Advanced Part Test 02',
-      meta: '360 Marks · 54 Questions',
+      title: 'CBSE Class 10 Science Part Test 02',
+      meta: '40 Marks · 20 Questions',
       time: 'Starts 6:30 PM',
-      pattern: 'JEE',
+      pattern: 'Science',
       featured: false
     }
   ],
   highYield: {
-    title: 'AIIMS Previous Year Paper 2025',
+    title: 'CBSE Class 10 Science Previous Year Paper 2025',
     note: 'Verified Solutions Included',
-    subjects: ['All Subjects', 'Physics', 'Chemistry', 'Mathematics']
+    subjects: ['All Subjects', 'Mathematics', 'Science', 'Social Science', 'English']
   },
   dpp: [
     {
       id: 'dpp-1',
-      title: 'Rotational Motion Numerics',
-      subject: 'Physics',
-      chapter: 'Mechanics II',
-      minutes: 45,
+      title: 'Real Numbers DPP',
+      subject: 'Mathematics',
+      chapter: 'Real Numbers',
+      minutes: 30,
       questions: 15,
-      difficulty: 'Hard'
+      difficulty: 'Easy'
     },
     {
       id: 'dpp-2',
-      title: 'Chemical Bonding & Molecular Orbitals',
-      subject: 'Chemistry',
-      chapter: 'Inorganic Chemistry',
+      title: 'Chemical Reactions and Equations',
+      subject: 'Science',
+      chapter: 'Chemical Reactions and Equations',
       minutes: 30,
       questions: 20,
       difficulty: 'Medium'
     },
     {
       id: 'dpp-3',
-      title: 'Definite Integrals & Area Under Curves',
+      title: 'Polynomials Practice Set',
       subject: 'Mathematics',
-      chapter: 'Calculus II',
-      minutes: 60,
-      questions: 25,
-      difficulty: 'Hard'
+      chapter: 'Polynomials',
+      minutes: 35,
+      questions: 18,
+      difficulty: 'Easy'
     },
     {
       id: 'dpp-4',
-      title: 'Ray Optics & Optical Instruments',
-      subject: 'Physics',
-      chapter: 'Optics',
+      title: 'Light – Reflection and Refraction',
+      subject: 'Science',
+      chapter: 'Light – Reflection and Refraction',
       minutes: 40,
       questions: 18,
       difficulty: 'Medium'
     },
     {
       id: 'dpp-5',
-      title: 'Aldehydes, Ketones & Carboxylic Acids',
-      subject: 'Chemistry',
-      chapter: 'Organic Chemistry',
-      minutes: 50,
+      title: 'Life Processes Quick Revision',
+      subject: 'Science',
+      chapter: 'Life Processes',
+      minutes: 45,
       questions: 22,
-      difficulty: 'Hard'
+      difficulty: 'Medium'
     },
     {
       id: 'dpp-6',
-      title: 'Trigonometric Equations & Identities',
+      title: 'Trigonometry Practice Drill',
       subject: 'Mathematics',
-      chapter: 'Trigonometry',
+      chapter: 'Introduction to Trigonometry',
       minutes: 35,
       questions: 18,
       difficulty: 'Easy'
     }
   ],
   plan: [
-    { time: '4:00 PM', title: 'Revise Ray Optics notes', note: '20 mins · Module 4', done: true },
-    { time: '4:45 PM', title: 'Rotational Motion DPP', note: '45 mins · 15 questions', done: false },
-    { time: '5:45 PM', title: 'Organic reactions quick drill', note: '30 mins · Flashcards', done: false },
-    { time: '6:00 PM', title: 'NEET Grand Test 04', note: '3 hours · Live', done: false }
+    { time: '4:00 PM', title: 'Revise Light – Reflection and Refraction notes', note: '20 mins · Chapter 9', done: true },
+    { time: '4:45 PM', title: 'Real Numbers DPP', note: '30 mins · 15 questions', done: false },
+    { time: '5:45 PM', title: 'Chemical equations quick drill', note: '30 mins · Flashcards', done: false },
+    { time: '6:00 PM', title: 'CBSE Class 10 Maths Mock Test 04', note: '3 hours · Live', done: false }
   ]
 };
 
 export const progress = {
   latestMock: {
-    exam: 'NEET and JEE 2027',
-    title: 'All-India Mock Test 09',
-    series: 'SankalpPrep National Test Series',
+    exam: 'CBSE Class 10 Boards 2027',
+    title: 'CBSE Class 10 Full Mock Test 09',
+    series: 'SankalpPrep Board Test Series',
     status: 'Completed Sunday, Dec 13',
-    total: 540,
-    max: 720,
+    total: 274,
+    max: 320,
     subjects: [
-      { label: 'Physics', value: '138/180', pct: 77 },
-      { label: 'Chemistry', value: '152/180', pct: 84 },
-      { label: 'Biology', value: '250/360', pct: 69 }
+      { label: 'Mathematics', value: '74/80', pct: 93 },
+      { label: 'Science', value: '71/80', pct: 89 },
+      { label: 'English', value: '66/80', pct: 83 },
+      { label: 'Social Science', value: '63/80', pct: 79 }
     ]
   },
   stats: [
-    { id: 'score', label: 'Mock Score', value: 540, suffix: '/720', delta: '+35', tone: 'primary', icon: 'sparkles' },
+    { id: 'score', label: 'Mock Score', value: 274, suffix: '/320', delta: '+6', tone: 'primary', icon: 'sparkles' },
     { id: 'rank', label: 'Cohort Rank', value: 112, prefix: '#', delta: '+18', tone: 'tertiary', icon: 'trophy' },
     { id: 'syllabus', label: 'Syllabus Done', value: 74, suffix: '%', delta: '+6%', tone: 'success', icon: 'flame' },
     { id: 'streak', label: 'Study Streak', value: 18, suffix: ' days', delta: '+3', tone: 'secondary', icon: 'flame' }
   ],
   scoreSeries: [
-    { label: 'Mock 01', score: 421 },
-    { label: 'Mock 02', score: 448 },
-    { label: 'Mock 03', score: 436 },
-    { label: 'Mock 04', score: 462 },
-    { label: 'Mock 05', score: 495 },
-    { label: 'Mock 06', score: 508 },
-    { label: 'Mock 07', score: 512 },
-    { label: 'Mock 08', score: 528 },
-    { label: 'Mock 09', score: 540 }
+    { label: 'Mock 01', score: 236 },
+    { label: 'Mock 02', score: 242 },
+    { label: 'Mock 03', score: 239 },
+    { label: 'Mock 04', score: 251 },
+    { label: 'Mock 05', score: 258 },
+    { label: 'Mock 06', score: 263 },
+    { label: 'Mock 07', score: 267 },
+    { label: 'Mock 08', score: 270 },
+    { label: 'Mock 09', score: 274 }
   ],
   subjectMastery: [
-    { label: 'Physics', pct: 77, tone: 'primary' },
-    { label: 'Chemistry', pct: 84, tone: 'tertiary' },
-    { label: 'Biology', pct: 69, tone: 'success' }
+    { label: 'Mathematics', pct: 93, tone: 'primary' },
+    { label: 'Science', pct: 89, tone: 'tertiary' },
+    { label: 'English', pct: 83, tone: 'success' },
+    { label: 'Social Science', pct: 79, tone: 'secondary' }
   ],
   focusAreas: [
-    { label: 'Rotational Motion', subject: 'Physics', accuracy: 54 },
-    { label: 'Definite Integrals', subject: 'Mathematics', accuracy: 58 },
-    { label: 'Plant Physiology', subject: 'Botany', accuracy: 61 }
+    { label: 'Trigonometric Identities', subject: 'Mathematics', accuracy: 54 },
+    { label: 'Electricity Numericals', subject: 'Science', accuracy: 58 },
+    { label: 'Federalism', subject: 'Social Science', accuracy: 61 }
   ]
 };
 
 export const explore = {
-  subjects: ['All', 'Physics', 'Chemistry', 'Botany', 'Zoology', 'Mathematics'],
+  subjects: ['All', 'Mathematics', 'Science', 'Social Science', 'English', 'Hindi', 'AI 417'],
   difficulties: ['Any difficulty', 'Easy', 'Medium', 'Hard'],
-  chapters: ['Any chapter', 'Mechanics', 'Optics', 'Physical Chemistry', 'Inorganic Chemistry', 'Organic Chemistry', 'Botany', 'Zoology', 'Calculus'],
-  types: ['Any type', 'Multiple Choice', 'Numerical', 'Assertion–Reason'],
+  chapters: [
+    'Any chapter',
+    'Real Numbers',
+    'Polynomials',
+    'Trigonometry',
+    'Coordinate Geometry',
+    'Chemical Reactions and Equations',
+    'Metals and Non-metals',
+    'Light – Reflection and Refraction',
+    'Life Processes',
+    'Electricity',
+    'Nationalism in India',
+    'Federalism',
+    'Resources and Development'
+  ],
+  types: ['Any type', 'Multiple Choice', 'Assertion–Reason', 'Case Study', 'Numerical'],
   sorts: ['Most Relevant', 'Shortest first', 'Hardest first'],
   sets: [
-    { id: 'set-1', title: 'Rotational Motion Advanced Numericals', subtitle: 'Mechanics Practice Set for JEE Advanced', questions: 45, difficulty: 'Hard', minutes: 25, subject: 'Physics', chapter: 'Mechanics', type: 'Numerical', tone: 'blue' },
-    { id: 'set-2', title: 'Chemical Bonding & Molecular Orbitals', subtitle: 'Inorganic Chemistry PYQ Bank', questions: 30, difficulty: 'Medium', minutes: 20, subject: 'Chemistry', chapter: 'Inorganic Chemistry', type: 'Multiple Choice', tone: 'mint' },
-    { id: 'set-3', title: 'Plant Physiology Respiration Cycle', subtitle: 'Botany High-Yield NEET Concepts', questions: 50, difficulty: 'Easy', minutes: 30, subject: 'Botany', chapter: 'Botany', type: 'Multiple Choice', tone: 'peach' },
-    { id: 'set-4', title: 'Human Locomotion and Movement', subtitle: 'Zoology NCERT Drill Series', questions: 40, difficulty: 'Medium', minutes: 25, subject: 'Zoology', chapter: 'Zoology', type: 'Multiple Choice', tone: 'lilac' },
-    { id: 'set-5', title: 'Electrostatics and Capacitance', subtitle: 'Class 12 Physics Question Bank', questions: 60, difficulty: 'Hard', minutes: 40, subject: 'Physics', chapter: 'Optics', type: 'Numerical', tone: 'blue' },
-    { id: 'set-6', title: 'Coordination Compounds Isomerism', subtitle: 'Chemistry Problem Solving Session', questions: 35, difficulty: 'Hard', minutes: 25, subject: 'Chemistry', chapter: 'Inorganic Chemistry', type: 'Assertion–Reason', tone: 'mint' },
-    { id: 'set-7', title: 'Genetics and Molecular Basis of Inheritance', subtitle: 'Full Chapter NEET Practice', questions: 75, difficulty: 'Hard', minutes: 50, subject: 'Botany', chapter: 'Botany', type: 'Multiple Choice', tone: 'peach' },
-    { id: 'set-8', title: 'Integral Calculus Definite Integrals', subtitle: 'JEE Mathematics Practice Set', questions: 50, difficulty: 'Hard', minutes: 45, subject: 'Mathematics', chapter: 'Calculus', type: 'Numerical', tone: 'lilac' }
+    { id: 'set-1', title: 'Real Numbers: Board Question Bank', subtitle: 'CBSE Class 10 Maths Practice Set', questions: 25, difficulty: 'Easy', minutes: 25, subject: 'Mathematics', chapter: 'Real Numbers', type: 'Assertion–Reason', tone: 'blue' },
+    { id: 'set-2', title: 'Chemical Reactions and Equations', subtitle: 'CBSE Class 10 Science NCERT Drill', questions: 30, difficulty: 'Medium', minutes: 20, subject: 'Science', chapter: 'Chemical Reactions and Equations', type: 'Multiple Choice', tone: 'mint' },
+    { id: 'set-3', title: 'Life Processes: Nutrition and Respiration', subtitle: 'CBSE Class 10 Science High-Yield Concepts', questions: 40, difficulty: 'Easy', minutes: 30, subject: 'Science', chapter: 'Life Processes', type: 'Multiple Choice', tone: 'peach' },
+    { id: 'set-4', title: 'Nationalism in India', subtitle: 'CBSE Class 10 History Question Bank', questions: 35, difficulty: 'Medium', minutes: 30, subject: 'Social Science', chapter: 'Nationalism in India', type: 'Case Study', tone: 'lilac' },
+    { id: 'set-5', title: 'Light – Reflection and Refraction', subtitle: 'CBSE Class 10 Physics Numerical Drill', questions: 45, difficulty: 'Hard', minutes: 40, subject: 'Science', chapter: 'Light – Reflection and Refraction', type: 'Numerical', tone: 'blue' },
+    { id: 'set-6', title: 'Metals and Non-metals', subtitle: 'CBSE Class 10 Chemistry Assertion–Reason Set', questions: 30, difficulty: 'Hard', minutes: 25, subject: 'Science', chapter: 'Metals and Non-metals', type: 'Assertion–Reason', tone: 'mint' },
+    { id: 'set-7', title: 'Polynomials and Quadratic Equations', subtitle: 'Full Chapter CBSE Class 10 Practice', questions: 40, difficulty: 'Hard', minutes: 35, subject: 'Mathematics', chapter: 'Polynomials', type: 'Multiple Choice', tone: 'peach' },
+    { id: 'set-8', title: 'Trigonometric Identities and Heights', subtitle: 'CBSE Class 10 Maths Board Practice Set', questions: 35, difficulty: 'Hard', minutes: 30, subject: 'Mathematics', chapter: 'Trigonometry', type: 'Case Study', tone: 'lilac' }
   ],
   tests: [
-    { id: 'test-1', title: 'All India NEET Grand Mock Test 14', subtitle: 'Full Syllabus 720 Marks Exam Simulator', meta: '200 Questions · 3 Hours', extra: '540 Avg Score', pattern: 'NEET' },
-    { id: 'test-2', title: 'JEE Main Full Length CBT Mock 08', subtitle: 'Physics, Chemistry & Mathematics', meta: '90 Questions · 3 Hours', extra: 'AI Powered', pattern: 'JEE' },
-    { id: 'test-3', title: 'Physics Chapterwise Sprint Test: Mechanics', subtitle: 'Targeted Practice for SankalpPrep Aspirants', meta: '45 Questions · 1 Hour', extra: '18 Day Streak', pattern: 'JEE' },
-    { id: 'test-4', title: 'Chemistry Inorganic Rapid Fire Quiz', subtitle: 'Block Chemistry Special Test', meta: '50 Questions · 45 Mins', extra: '74% Syllabus', pattern: 'NEET' },
-    { id: 'test-5', title: 'Biology Unit Test: Human Physiology', subtitle: 'NCERT Line-by-Line Question Series', meta: '90 Questions · 90 Mins', extra: 'AI Powered', pattern: 'NEET' },
-    { id: 'test-6', title: 'Mathematics Calculus Mastery Test', subtitle: 'Limits, Continuity & Differentiability', meta: '30 Questions · 1 Hour', extra: 'JEE Advanced', pattern: 'JEE' },
-    { id: 'test-7', title: 'NEET Previous Year Paper 2025 Solved', subtitle: 'Official NTA Question Paper with Solutions', meta: '200 Questions · 3 Hours', extra: 'Video Explanations', pattern: 'NEET' },
-    { id: 'test-8', title: 'JEE Advanced Paper 1 Mock Simulation', subtitle: 'Multi-Correct & Numerical Grid Questions', meta: '54 Questions · 3 Hours', extra: 'AI Powered', pattern: 'JEE' }
+    { id: 'test-1', title: 'CBSE Class 10 Maths Standard Mock Test 09', subtitle: 'All-India Board Pattern Simulator', meta: '38 Questions · 3 Hours', extra: 'Board Pattern', pattern: 'Mathematics' },
+    { id: 'test-2', title: 'CBSE Class 10 Science Full Mock Test 08', subtitle: 'Physics, Chemistry and Biology', meta: '39 Questions · 3 Hours', extra: 'AI Powered', pattern: 'Science' },
+    { id: 'test-3', title: 'CBSE Class 10 Social Science Mock Test 07', subtitle: 'History, Geography, Civics and Economics', meta: '37 Questions · 3 Hours', extra: 'Board Pattern', pattern: 'Social Science' },
+    { id: 'test-4', title: 'CBSE Class 10 English Mock Test 06', subtitle: 'Reading, Writing, Grammar and Literature', meta: '34 Questions · 3 Hours', extra: 'Board Pattern', pattern: 'English' },
+    { id: 'test-5', title: 'CBSE Class 10 Science Board Paper 2025 Solved', subtitle: 'Official CBSE Question Paper with Solutions', meta: '39 Questions · 3 Hours', extra: 'Video Explanations', pattern: 'Science' },
+    { id: 'test-6', title: 'CBSE Class 10 Maths Chapterwise Sprint: Trigonometry', subtitle: 'Targeted Practice for Board Exams', meta: '20 Questions · 45 Mins', extra: 'AI Powered', pattern: 'Mathematics' },
+    { id: 'test-7', title: 'CBSE Class 10 AI 417 Practice Mock', subtitle: 'Project Cycle, Data and Evaluation', meta: '30 Questions · 1 Hour', extra: 'Board Pattern', pattern: 'AI 417' },
+    { id: 'test-8', title: 'CBSE Class 10 Hindi Course B Mock Test 05', subtitle: 'Reading, Grammar and Literature', meta: '40 Questions · 1.5 Hours', extra: 'Board Pattern', pattern: 'Hindi' }
   ]
 };
 
 export const doubts = {
   threads: [
     {
-      id: 'ray-optics',
-      subject: 'Physics',
-      title: 'Ray optics — apparent depth at oblique angles',
+      id: 'light-refraction',
+      subject: 'Science',
+      title: 'Light — why does a ray bend towards the normal?',
       time: '10:42 AM',
       unread: 0,
       messages: [
         {
           from: 'student',
-          text: 'Sir, in ray optics, why does the apparent depth formula change when viewed from an oblique angle rather than normal incidence?',
+          text: 'Why does light bend towards the normal when it goes from air into glass?',
           time: '10:38 AM'
         },
         {
           from: 'teacher',
-          text: 'Good question, Rahul. At oblique angles, paraxial approximations break down and wavefronts refract differently across the interface. Check module 4 notes.',
+          text: 'Glass is denser than air, so light slows down and bends towards the normal. At the second face it bends away. Use Snell’s law: sin i / sin r = n. Check the Light chapter notes.',
           time: '10:40 AM'
         },
         {
           from: 'student',
-          text: 'Understood, I will revise the Snell’s law derivation for non-paraxial rays right away. Thank you!',
+          text: 'Understood, I will draw the ray diagram for a glass slab and revise it. Thank you!',
           time: '10:42 AM'
         }
       ]
     },
     {
-      id: 'hybridisation',
-      subject: 'Chemistry',
-      title: 'Hybridisation in SF4 and ClF3',
+      id: 'balancing-equations',
+      subject: 'Science',
+      title: 'Chemical reactions — balancing iron and steam',
       time: 'Yesterday',
       unread: 0,
       messages: [
         {
           from: 'student',
-          text: 'Why is SF4 see-saw shaped when it has sp3d hybridisation? Should it not be trigonal bipyramidal?',
+          text: 'Why do we write Fe3O4 when iron reacts with steam?',
           time: '5:14 PM'
         },
         {
           from: 'teacher',
-          text: 'The lone pair occupies an equatorial position to reduce repulsion. That leaves two axial and two equatorial bonds — the see-saw shape.',
+          text: 'Iron reacts with steam to form iron(II,III) oxide, Fe3O4, and hydrogen gas. Balance it as 3Fe + 4H2O → Fe3O4 + 4H2.',
           time: '5:26 PM'
         }
       ]
     },
     {
-      id: 'entropy',
-      subject: 'Chemistry',
-      title: 'Sign of entropy change in isothermal expansion',
+      id: 'life-processes',
+      subject: 'Science',
+      title: 'Life processes — why do fish die out of water?',
       time: '2 days ago',
       unread: 0,
       messages: [
         {
           from: 'student',
-          text: 'For an ideal gas expanding isothermally into vacuum, is the entropy change zero because q = 0?',
+          text: 'Why do fish die when we take them out of water?',
           time: '11:02 AM'
         },
         {
           from: 'teacher',
-          text: 'No. Entropy is a state function. Use the reversible path: ΔS = nR ln(V2/V1). Free expansion is irreversible, so q = 0 does not mean ΔS = 0.',
+          text: 'Fish use gills to take in oxygen dissolved in water. Out of water the gills collapse and cannot absorb oxygen from the air, so the fish cannot breathe.',
           time: '11:20 AM'
         }
       ]
     },
     {
-      id: 'integration',
+      id: 'trigonometry-ratios',
       subject: 'Mathematics',
-      title: 'Choosing u and dv in integration by parts',
+      title: 'Trigonometry — remembering ratios of 30° and 60°',
       time: '4 days ago',
       unread: 0,
       messages: [
         {
           from: 'student',
-          text: 'What is the fastest way to pick u and dv for integration by parts?',
+          text: 'What is an easy way to remember sin 30° = 1/2 and cos 30° = √3/2?',
           time: '4:12 PM'
         },
         {
           from: 'teacher',
-          text: 'Use the ILATE order: Inverse, Logarithmic, Algebraic, Trigonometric, Exponential. Pick u as the first one that appears.',
+          text: 'Draw an equilateral triangle with side 2 and drop a perpendicular. It splits the base into 1 and 1, so sin 30° = 1/2 and cos 30° = √3/2.',
           time: '4:30 PM'
         }
       ]
@@ -264,24 +280,27 @@ export const doubts = {
 
 export const testHistory = {
   summary: [
-    { id: 'avg', label: 'Average Score', value: 540, suffix: '/720', delta: '+35 pts', note: 'vs All-India Mock 04', icon: 'sparkles' },
+    { id: 'avg', label: 'Average Score', value: 256, suffix: '/320', delta: '+6 pts', note: 'vs CBSE Mock 04', icon: 'sparkles' },
     { id: 'rank', label: 'Cohort Rank', value: 142, prefix: '#', delta: 'Top 12%', note: 'vs 1,240 aspirants', icon: 'trophy' }
   ],
   breakdowns: {
-    'Full-Length Mock 05': [
-      { label: 'Physics', score: 124, max: 180 },
-      { label: 'Chemistry', score: 138, max: 180 },
-      { label: 'Biology', score: 272, max: 360 }
+    'CBSE Class 10 Full Mock Test 05': [
+      { label: 'Mathematics', score: 58, max: 80 },
+      { label: 'Science', score: 56, max: 80 },
+      { label: 'English', score: 53, max: 80 },
+      { label: 'Social Science', score: 50, max: 80 }
     ],
-    'Full-Length Mock 08': [
-      { label: 'Physics', score: 131, max: 180 },
-      { label: 'Chemistry', score: 144, max: 180 },
-      { label: 'Biology', score: 262, max: 360 }
+    'CBSE Class 10 Full Mock Test 08': [
+      { label: 'Mathematics', score: 70, max: 80 },
+      { label: 'Science', score: 68, max: 80 },
+      { label: 'English', score: 64, max: 80 },
+      { label: 'Social Science', score: 60, max: 80 }
     ],
-    'Full-Length Mock 09': [
-      { label: 'Physics', score: 138, max: 180 },
-      { label: 'Chemistry', score: 152, max: 180 },
-      { label: 'Biology', score: 250, max: 360 }
+    'CBSE Class 10 Full Mock Test 09': [
+      { label: 'Mathematics', score: 74, max: 80 },
+      { label: 'Science', score: 71, max: 80 },
+      { label: 'English', score: 66, max: 80 },
+      { label: 'Social Science', score: 63, max: 80 }
     ]
   },
   // 12 weeks × 7 days (Mon..Sun), value = study intensity 0..4
@@ -301,43 +320,42 @@ export const testHistory = {
   ],
   weekDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   tests: [
-    { id: 'th-1', name: 'All-India Mock Test 09', date: '13 Dec 2026', pattern: 'NEET', score: 540, max: 720, accuracy: 78, rank: 112 },
-    { id: 'th-2', name: 'JEE Main CBT Mock 08', date: '06 Dec 2026', pattern: 'JEE', score: 528, max: 720, accuracy: 76, rank: 128 },
-    { id: 'th-3', name: 'All-India Mock Test 08', date: '29 Nov 2026', pattern: 'NEET', score: 512, max: 720, accuracy: 74, rank: 141 },
-    { id: 'th-4', name: 'Chemistry Inorganic Quiz 04', date: '22 Nov 2026', pattern: 'NEET', score: 508, max: 720, accuracy: 73, rank: 136 },
-    { id: 'th-5', name: 'JEE Advanced Part Test 03', date: '15 Nov 2026', pattern: 'JEE', score: 495, max: 720, accuracy: 71, rank: 150 },
-    { id: 'th-6', name: 'All-India Mock Test 07', date: '08 Nov 2026', pattern: 'NEET', score: 462, max: 720, accuracy: 68, rank: 168 },
-    { id: 'th-7', name: 'JEE Main CBT Mock 07', date: '01 Nov 2026', pattern: 'JEE', score: 448, max: 720, accuracy: 66, rank: 179 },
-    { id: 'th-8', name: 'All-India Mock Test 06', date: '25 Oct 2026', pattern: 'NEET', score: 436, max: 720, accuracy: 65, rank: 184 }
+    { id: 'th-1', name: 'CBSE Class 10 Full Mock Test 09', date: '13 Dec 2026', pattern: 'Mathematics', score: 274, max: 320, accuracy: 78, rank: 112 },
+    { id: 'th-2', name: 'CBSE Class 10 Science Mock Test 08', date: '06 Dec 2026', pattern: 'Science', score: 268, max: 320, accuracy: 76, rank: 128 },
+    { id: 'th-3', name: 'CBSE Class 10 Full Mock Test 08', date: '29 Nov 2026', pattern: 'Mathematics', score: 262, max: 320, accuracy: 74, rank: 141 },
+    { id: 'th-4', name: 'CBSE Class 10 Social Science Quiz 04', date: '22 Nov 2026', pattern: 'Social Science', score: 258, max: 320, accuracy: 73, rank: 136 },
+    { id: 'th-5', name: 'CBSE Class 10 Maths Part Test 03', date: '15 Nov 2026', pattern: 'Mathematics', score: 252, max: 320, accuracy: 71, rank: 150 },
+    { id: 'th-6', name: 'CBSE Class 10 Full Mock Test 07', date: '08 Nov 2026', pattern: 'Mathematics', score: 244, max: 320, accuracy: 68, rank: 168 },
+    { id: 'th-7', name: 'CBSE Class 10 Science Mock Test 07', date: '01 Nov 2026', pattern: 'Science', score: 238, max: 320, accuracy: 66, rank: 179 },
+    { id: 'th-8', name: 'CBSE Class 10 Full Mock Test 06', date: '25 Oct 2026', pattern: 'Mathematics', score: 232, max: 320, accuracy: 65, rank: 184 }
   ]
 };
 
 export const questionReview = {
   number: 14,
-  paper: 'All-India Mock Test 09 · Section A',
-  chapterTitle: 'Electrostatics Potential and Capacitance',
-  subtitle: 'NEET and JEE 2027 Physics Question Review',
+  paper: 'CBSE Class 10 Full Mock Test 09 · Section A',
+  chapterTitle: 'Electricity · Series Circuits',
+  subtitle: 'CBSE Class 10 Science Question Review',
   meta: [
-    { label: 'Exam', value: 'Physics' },
-    { label: 'Chapter', value: 'Electrostatic Potential' },
+    { label: 'Subject', value: 'Science' },
+    { label: 'Chapter', value: 'Electricity' },
     { label: 'Question Type', value: 'Multiple Choice · Numerical' },
     { label: 'Difficulty', value: 'High' },
-    { label: 'Target Exam', value: 'NEET and JEE 2027' },
-    { label: 'Marks', value: '+4 · −1' }
+    { label: 'Target Exam', value: 'CBSE Class 10 Boards 2027' },
+    { label: 'Marks', value: '+5 · 0' }
   ],
-  stem: 'A parallel plate capacitor of capacitance 12 μF is charged to a potential difference of 60 V. The battery is then disconnected, and a dielectric slab of dielectric constant 3 completely fills the space between the plates. What are the new capacitance and the energy stored in the capacitor?',
+  stem: 'Two resistors of 4 Ω and 6 Ω are connected in series with a 12 V battery. What is the current in the circuit and the potential difference across the 6 Ω resistor?',
   options: [
-    { key: 'A', text: '4 μF and 7.2 mJ' },
-    { key: 'B', text: '36 μF and 64.8 mJ' },
-    { key: 'C', text: '36 μF and 7.2 mJ' },
-    { key: 'D', text: '12 μF and 21.6 mJ' }
+    { key: 'A', text: '0.8 A and 4.8 V' },
+    { key: 'B', text: '1.2 A and 7.2 V' },
+    { key: 'C', text: '2 A and 12 V' },
+    { key: 'D', text: '1.5 A and 6 V' }
   ],
-  correct: 'C',
+  correct: 'B',
   explanation: [
-    'The battery is disconnected, so the charge Q stays constant. Initially, Q = C·V = 12 μF × 60 V = 720 μC.',
-    'With the dielectric fully filling the gap, the new capacitance is C′ = K·C = 3 × 12 μF = 36 μF.',
-    'Initial energy U = ½·C·V² = ½ × 12 μF × (60 V)² = 21.6 mJ.',
-    'New energy U′ = Q² / (2C′) = (720 μC)² / (2 × 36 μF) = 7.2 mJ, which is also U / K.',
-    'So the correct choice is C: 36 μF and 7.2 mJ.'
+    'The resistors are in series, so the total resistance is R = 4 Ω + 6 Ω = 10 Ω.',
+    'By Ohm’s law, the current is I = V / R = 12 V / 10 Ω = 1.2 A.',
+    'The same current flows through both resistors. The potential difference across the 6 Ω resistor is V = I × R = 1.2 A × 6 Ω = 7.2 V.',
+    'So the correct choice is B: 1.2 A and 7.2 V.'
   ]
 };

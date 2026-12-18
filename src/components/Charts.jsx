@@ -38,7 +38,7 @@ function smoothPath(pts) {
   return d;
 }
 
-export function LineChart({ data, height = 270, yMin = 360, yMax = 720, unit = '' }) {
+export function LineChart({ data, height = 270, yMin, yMax, unit = '' }) {
   const [wrapRef, width] = useElementWidth();
   const pathRef = useRef(null);
   const areaRef = useRef(null);
@@ -49,9 +49,15 @@ export function LineChart({ data, height = 270, yMin = 360, yMax = 720, unit = '
   const pad = { top: 20, right: 16, bottom: 30, left: 40 };
   const innerW = w - pad.left - pad.right;
   const innerH = height - pad.top - pad.bottom;
-  const ticks = [0, 1, 2, 3, 4].map(i => yMin + ((yMax - yMin) * i) / 4);
+  // Fit the axis to the score range, unless fixed limits are given.
+  const lo = Math.min(...data.map(d => d.score));
+  const hi = Math.max(...data.map(d => d.score));
+  const spread = hi - lo || 10;
+  const minTick = yMin ?? Math.max(0, Math.floor((lo - spread) / 10) * 10);
+  const maxTick = yMax ?? Math.ceil((hi + spread) / 10) * 10;
+  const ticks = [0, 1, 2, 3, 4].map(i => Math.round(minTick + ((maxTick - minTick) * i) / 4));
   const x = i => pad.left + (innerW * i) / Math.max(1, data.length - 1);
-  const y = v => pad.top + innerH - ((v - yMin) / (yMax - yMin)) * innerH;
+  const y = v => pad.top + innerH - ((v - minTick) / (maxTick - minTick)) * innerH;
   const pts = data.map((d, i) => ({ x: x(i), y: y(d.score), ...d }));
   const line = smoothPath(pts);
   const area = `${line} L ${pts[pts.length - 1].x} ${pad.top + innerH} L ${pts[0].x} ${pad.top + innerH} Z`;
@@ -268,7 +274,7 @@ export function BarChart({ data, height = 250 }) {
             <div key={d.label} className="flex w-full max-w-[110px] items-center justify-center gap-2">
               <span
                 className="h-2.5 w-2.5 rounded-full"
-                style={{ background: colors[i % colors.length] }}
+                style={{ background: 'var(--primary)' }}
               />
               <span className="text-[13px] font-semibold text-ink-2">{d.label}</span>
             </div>

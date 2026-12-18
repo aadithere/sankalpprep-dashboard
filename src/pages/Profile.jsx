@@ -245,7 +245,7 @@ export default function Profile() {
                 <h2 className="mt-4 text-[24px] font-bold leading-tight text-ink">{studentName}</h2>
                 <p className="mt-1 text-[13.5px] text-ink-2">{user?.email || student.role}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Badge tone="primary">{prefs.track || 'NEET & JEE 2027'}</Badge>
+                  <Badge tone="primary">{prefs.track || 'Class 10 Boards'}</Badge>
                   <Badge tone="secondary">Scholar</Badge>
                   <Badge tone="success">{Number(prefs.xp || 0)} XP</Badge>
                 </div>

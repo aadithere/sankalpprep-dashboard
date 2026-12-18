@@ -10,16 +10,16 @@ import { Badge, Card, PageHeader, SectionHead } from '../components/ui';
 const FALLBACK_PEERS = [
   { name: 'Aarav Mehta', xp: 2480, track: 'Class 10 Boards' },
   { name: 'Ishita Rao', xp: 2140, track: 'Class 10 Boards' },
-  { name: 'Kabir Singh', xp: 1890, track: 'JEE 2027' },
-  { name: 'Ananya Iyer', xp: 1710, track: 'NEET 2027' },
+  { name: 'Kabir Singh', xp: 1890, track: 'Class 10 Boards' },
+  { name: 'Ananya Iyer', xp: 1710, track: 'Class 10 Boards' },
   { name: 'Rohan Das', xp: 1460, track: 'Class 10 Boards' },
-  { name: 'Meera Joshi', xp: 1230, track: 'Class 12 Boards' },
+  { name: 'Meera Joshi', xp: 1230, track: 'Class 10 Boards' },
   { name: 'Vivaan Shah', xp: 1080, track: 'Class 10 Boards' },
-  { name: 'Sara Khan', xp: 950, track: 'NEET 2027' },
-  { name: 'Arjun Nair', xp: 780, track: 'JEE 2027' },
+  { name: 'Sara Khan', xp: 950, track: 'Class 10 Boards' },
+  { name: 'Arjun Nair', xp: 780, track: 'Class 10 Boards' },
   { name: 'Diya Patel', xp: 640, track: 'Class 10 Boards' },
   { name: 'Aditya Verma', xp: 510, track: 'Class 10 Boards' },
-  { name: 'Nisha Gupta', xp: 380, track: 'Class 12 Boards' }
+  { name: 'Nisha Gupta', xp: 380, track: 'Class 10 Boards' }
 ];
 
 const medals = ['#d9a520', '#8f98a8', '#c07a4b'];

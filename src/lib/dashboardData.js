@@ -23,7 +23,7 @@ const fmtMessageTime = iso => {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 };
 
-const subjectTone = { Physics: 'primary', Chemistry: 'tertiary', Biology: 'success' };
+const subjectTone = { Mathematics: 'primary', Science: 'tertiary', English: 'success', 'Social Science': 'secondary' };
 
 export async function fetchDashboardData(mock) {
   if (!isSupabaseConfigured || !supabase) return mock;
@@ -151,8 +151,8 @@ export async function fetchDashboardData(mock) {
         label: 'Average Score',
         value: avg,
         suffix: `/${latest.max_score}`,
-        delta: '+35 pts',
-        note: 'vs All-India Mock 04',
+        delta: '+6 pts',
+        note: 'vs CBSE Mock 04',
         icon: 'sparkles'
       },
       {
