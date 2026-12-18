@@ -280,7 +280,7 @@ export default function Tests() {
               <span className="pp-test-orb pp-test-orb-a" aria-hidden="true" />
               <span className="pp-test-orb pp-test-orb-b" aria-hidden="true" />
               <div className="relative z-10 max-w-[700px]">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white/85">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85">
                   <ShinyText
                     text={`Official ${paper.papers.join(' + ')} · ${paper.name}`}
                     color="#cfe4ff"
@@ -728,13 +728,13 @@ export default function Tests() {
                           correct ? 'bg-success-soft text-ink' : 'bg-danger-soft text-ink'
                         }`}
                       >
-                        <span className="text-[11px] font-bold uppercase tracking-wide text-ink-3">Your answer</span>
+                        <span className="text-[11px] font-semibold text-ink-3">Your answer</span>
                         <p className="mt-0.5">
                           {picked >= 0 ? `${KEYS[picked]}) ${q.options[picked]}` : 'Not answered'}
                         </p>
                       </div>
                       <div className="rounded-2xl bg-success-soft px-3.5 py-2.5 font-medium text-ink">
-                        <span className="text-[11px] font-bold uppercase tracking-wide text-ink-3">Correct answer</span>
+                        <span className="text-[11px] font-semibold text-ink-3">Correct answer</span>
                         <p className="mt-0.5">
                           {KEYS[q.answer]}) {q.options[q.answer]}
                         </p>
@@ -948,7 +948,7 @@ export default function Tests() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {subResult.bySection.map((sec, i) => (
               <Card key={sec.id} className="p-5">
-                <p className="text-[12px] font-bold uppercase tracking-wide text-ink-3">Section {sec.id}</p>
+                <p className="text-[12px] font-semibold text-ink-3">Section {sec.id}</p>
                 <p className="mt-1 text-[15px] font-bold text-ink">{sec.name.split('·')[1]}</p>
                 <p className="mt-2 font-display text-[26px] font-extrabold text-ink">
                   {sec.scored}/{sec.marks}
@@ -1019,7 +1019,7 @@ export default function Tests() {
                     </div>
 
                     <div className="mt-3 rounded-2xl border border-line-2 px-4 py-3.5">
-                      <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-ink-3">
+                      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-3">
                         <Sparkles size={13} className="text-primary" /> CBSE model answer
                       </p>
                       <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-ink-2">{q.model}</p>

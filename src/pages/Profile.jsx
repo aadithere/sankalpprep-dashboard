@@ -237,13 +237,7 @@ export default function Profile() {
         <div className="flex flex-col gap-5 lg:col-span-4">
           <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.06}>
             <Card className="overflow-hidden">
-              <div
-                className="relative h-24"
-                style={{ background: 'linear-gradient(120deg, var(--primary), var(--tertiary))' }}
-              >
-                <span className="absolute -right-6 -top-10 h-32 w-32 rounded-full bg-white/15" />
-                <span className="absolute right-16 top-4 h-14 w-14 rounded-full border border-white/25" />
-              </div>
+              <div className="h-24 border-b border-line bg-surface-2" />
               <div className="px-6 pb-6">
                 <div className="-mt-9 flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border-4 border-surface bg-primary-soft font-display text-[26px] font-extrabold text-on-primary-soft shadow-sm">
                   {student.initials}

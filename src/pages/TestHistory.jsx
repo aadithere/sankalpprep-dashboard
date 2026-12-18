@@ -170,7 +170,7 @@ export default function TestHistory() {
           <div className="overflow-x-auto px-6 pb-4">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-line text-[11px] font-bold uppercase tracking-wider text-ink-3">
+                <tr className="border-b border-line text-[11px] font-semibold text-ink-3">
                   <th className="py-3 pr-4 font-bold">Test</th>
                   <th className="px-4 py-3 font-bold">Date</th>
                   <th className="px-4 py-3 font-bold">Pattern</th>

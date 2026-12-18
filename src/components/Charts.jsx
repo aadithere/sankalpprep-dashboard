@@ -183,7 +183,7 @@ export function LineChart({ data, height = 270, yMin = 360, yMax = 720, unit = '
           className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-xl border border-line bg-surface px-3 py-2 text-left shadow-lg"
           style={{ left: `${(active.x / w) * 100}%`, top: Math.max(0, active.y - 58) }}
         >
-          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-ink-3">{active.label}</p>
+          <p className="text-[10.5px] font-semibold text-ink-3">{active.label}</p>
           <p className="pp-display-num mt-0.5 text-[17px] font-bold text-ink">
             {active.score}
             <span className="text-[12px] font-semibold text-ink-3">/{yMax}{unit}</span>
@@ -196,7 +196,6 @@ export function LineChart({ data, height = 270, yMin = 360, yMax = 720, unit = '
 
 export function BarChart({ data, height = 250 }) {
   const barsRef = useRef([]);
-  const colors = ['var(--primary)', 'var(--tertiary)', 'var(--secondary)'];
 
   useIsoLayoutEffect(() => {
     const bars = barsRef.current.filter(Boolean);
@@ -250,7 +249,7 @@ export function BarChart({ data, height = 250 }) {
                       className="w-full rounded-t-xl"
                       style={{
                         height: reduceMotion() ? `${pct}%` : '0%',
-                        background: `linear-gradient(to top, ${colors[i % colors.length]}, color-mix(in srgb, ${colors[i % colors.length]} 62%, white))`
+                        background: 'var(--primary)'
                       }}
                     >
                       <span className="sr-only">{pct}%</span>

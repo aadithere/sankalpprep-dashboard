@@ -102,7 +102,7 @@ export default function Foundation() {
         >
           <span className="pp-foundation-watermark" aria-hidden="true">417</span>
           <div className="relative z-10 max-w-[640px]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+            <p className="text-[11px] font-semibold text-white/75">
               Featured subject · CBSE Skill Education
             </p>
             <h2 className="mt-2 flex flex-wrap items-center gap-3 text-[30px] font-extrabold leading-tight sm:text-[38px]">

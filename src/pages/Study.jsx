@@ -260,7 +260,7 @@ export default function Study() {
                         <Circle size={19} className="mt-0.5 shrink-0 text-ink-3" />
                       )}
                       <span className="min-w-0">
-                        <span className="block text-[11px] font-bold uppercase tracking-wider text-ink-3">
+                        <span className="block text-[11px] font-semibold text-ink-3">
                           {p.time}
                         </span>
                         <span

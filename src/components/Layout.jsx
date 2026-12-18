@@ -322,10 +322,16 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-[14px] focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar theme={theme} toggleTheme={toggleTheme} />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-6 py-8 md:px-10">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] flex-1 px-6 py-8 outline-none md:px-10">
           {loading ? <PageSkeleton path={location.pathname} /> : <Outlet />}
         </main>
         <footer className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pb-6 text-[12px] text-ink-3 md:px-10">

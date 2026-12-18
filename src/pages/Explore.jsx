@@ -220,7 +220,7 @@ export default function Explore() {
                       key={s.id}
                       type="button"
                       onClick={() => navigate('/review')}
-                      className="pp-card pp-focus group flex h-full flex-col p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-primary"
+                      className="pp-card pp-focus group flex h-full flex-col p-5 text-left transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <IconTile tone={setTone[s.tone] || 'primary'}>
@@ -277,7 +277,7 @@ export default function Explore() {
                       key={t.id}
                       type="button"
                       onClick={() => navigate('/test-history')}
-                      className="pp-card pp-focus group flex h-full items-start gap-4 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-primary"
+                      className="pp-card pp-focus group flex h-full items-start gap-4 p-5 text-left transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary"
                     >
                       <IconTile tone={t.pattern === 'NEET' ? 'secondary' : 'primary'} className="!h-12 !w-12">
                         <Trophy size={21} />

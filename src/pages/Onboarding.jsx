@@ -661,7 +661,7 @@ export default function Onboarding() {
               </div>
 
               <div className="mt-5 rounded-[20px] border border-line bg-surface p-5">
-                <p className="text-[12px] font-bold uppercase tracking-wider text-ink-3">Today · Step 1</p>
+                <p className="text-[12px] font-semibold text-ink-3">Today · Step 1</p>
                 <ul className="mt-3 flex flex-col gap-3">
                   {plan.steps.map((s, i) => (
                     <li key={s.id || i} className="flex items-center gap-3">
