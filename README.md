@@ -108,6 +108,13 @@ to bake the Supabase connection into the app builds.
 - **ID card**: shown inside Profile (not only in the modal). It flips to a back side with roll number, session, subjects, XP and email. Students can upload their own photo and pick one of five card colours.
 - **Repeat questions + quiz**: `/quiz` builds 6 questions from AI 417 repeat topics. With an AI key, an open-source model (OpenRouter) writes fresh questions; without a key, the built-in bank is used. `/foundation` has an AI analysis button for the repeat radar.
 - **XP + leaderboard**: +50 XP for finishing onboarding, +15 to +30 XP for plan tasks, +10 XP per correct quiz answer, +15 XP quiz bonus. `/leaderboard` combines real profiles with seeded demo peers.
+- **Google sign-in**: the login page has a "Continue with Google" button (Supabase OAuth redirect) and Google One Tap (auto prompt) when `VITE_GOOGLE_CLIENT_ID` is set. To switch it on:
+  1. Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.
+  2. Authorised JavaScript origins: `http://localhost:5180`, `http://127.0.0.1:5180`, `https://sankalpprep-dashboard.vercel.app`.
+  3. Authorised redirect URI: `https://tfsimdrtvknxplfpvary.supabase.co/auth/v1/callback`.
+  4. Supabase Dashboard → Authentication → Providers → Google: paste the Client ID and Client Secret and enable it.
+  5. Add `VITE_GOOGLE_CLIENT_ID=<your client id>` to `.env` and to Vercel environment variables.
+- **Password hashing**: email/password accounts are stored by Supabase Auth with bcrypt hashes (`auth.users.encrypted_password`). The app never stores or sees plain passwords.
 - **AI provider**: default is OpenRouter (`VITE_AI_PROVIDER=openrouter`, model `meta-llama/llama-3.3-70b-instruct:free`). Students can also paste a key in Profile → AI settings (OpenRouter, OpenAI-compatible or Gemini).
 
 ## Supabase
