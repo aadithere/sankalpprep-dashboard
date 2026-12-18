@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Headphones, Send, Sparkles } from 'lucide-react';
+import { Headphones, Info, Send, Sparkles } from 'lucide-react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import { useData } from '../dataContext';
 import { usePrefs } from '../prefs';
@@ -133,14 +133,19 @@ export default function Doubts() {
         />
       </AnimatedContent>
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.06} className="lg:col-span-4">
-          <Card className="flex h-full flex-col overflow-hidden">
-            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-              <h2 className="text-[16px] font-bold text-ink">Your doubts</h2>
-              <Badge tone="neutral">{threads.length} threads</Badge>
+      <div className="grid items-stretch gap-5 lg:grid-cols-12">
+        <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.06} className="lg:col-span-4 lg:h-[660px]">
+          <Card className="flex h-full min-h-0 flex-col overflow-hidden">
+            <div className="border-b border-line px-5 py-4">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[16px] font-bold text-ink">Your doubts</h2>
+                <Badge tone="neutral">
+                  {threads.length} {threads.length === 1 ? 'thread' : 'threads'}
+                </Badge>
+              </div>
+              <p className="mt-0.5 text-[12px] text-ink-3">Pick a doubt to open the chat.</p>
             </div>
-            <div className="pp-scroll max-h-[560px] divide-y divide-line-2 overflow-y-auto">
+            <div className="pp-scroll space-y-1 overflow-y-auto p-3 lg:min-h-0 lg:flex-1">
               {threads.map(t => {
                 const last = t.messages[t.messages.length - 1];
                 const isActive = t.id === active.id;
@@ -150,76 +155,80 @@ export default function Doubts() {
                     type="button"
                     onClick={() => setActiveId(t.id)}
                     aria-pressed={isActive}
-                    className={`pp-focus block w-full px-5 py-4 text-left transition-colors ${
+                    className={`pp-focus relative block w-full rounded-xl px-4 py-3.5 text-left transition-colors ${
                       isActive ? 'bg-primary-soft' : 'hover:bg-surface-2'
                     }`}
                   >
+                    {isActive && (
+                      <span className="absolute bottom-3 left-0 top-3 w-1 rounded-full bg-primary" aria-hidden="true" />
+                    )}
                     <div className="flex items-center gap-2">
                       <Badge tone={subjectTone[t.subject] || 'primary'}>{t.subject}</Badge>
                       <span className="ml-auto text-[11.5px] font-medium text-ink-3">{t.time}</span>
                     </div>
                     <p
-                      className={`mt-2 truncate text-[13.5px] font-semibold ${
+                      className={`mt-2 line-clamp-2 text-[14px] font-semibold leading-snug ${
                         isActive ? 'text-on-primary-soft' : 'text-ink'
                       }`}
                     >
                       {t.title}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-ink-2">{last?.text}</p>
+                    <p className="mt-1 line-clamp-2 min-h-[41px] text-[12.5px] leading-relaxed text-ink-2">
+                      {last?.text}
+                    </p>
                   </button>
                 );
               })}
             </div>
-            <div className="mt-auto flex items-center gap-2.5 border-t border-line-2 bg-surface-2 px-5 py-4 text-[12.5px] text-ink-2">
+            <div className="flex items-center gap-2.5 border-t border-line-2 bg-surface-2 px-5 py-3.5 text-[12.5px] text-ink-2">
               <Headphones size={15} className="shrink-0 text-primary" />
               Doubts are answered by Sankalp AI, 24×7.
             </div>
           </Card>
         </AnimatedContent>
 
-        <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.12} className="lg:col-span-8">
-          <Card className="flex h-full flex-col overflow-hidden">
+        <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.12} className="lg:col-span-8 lg:h-[660px]">
+          <Card className="flex h-full min-h-0 flex-col overflow-hidden">
             <div className="flex flex-wrap items-center gap-3 border-b border-line px-6 py-4">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-primary font-display text-[13px] font-bold text-on-primary">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-primary font-display text-[14px] font-bold text-on-primary">
                 {AI_COACH.initials}
               </span>
-              <div>
-                <p className="text-[14.5px] font-bold text-ink">{AI_COACH.name}</p>
+              <div className="min-w-0">
+                <p className="text-[15px] font-bold text-ink">{AI_COACH.name}</p>
                 <p className="text-[12px] text-ink-3">{AI_COACH.role}</p>
               </div>
               <div className="ml-auto flex items-center gap-2">
                 <Badge tone="success">
                   <span className="h-1.5 w-1.5 rounded-full bg-success" /> Online
                 </Badge>
-                <Badge tone="neutral" className="hidden sm:inline-flex">
-                  {active.subject}
-                </Badge>
+                <Badge tone={subjectTone[active.subject] || 'neutral'}>{active.subject}</Badge>
               </div>
             </div>
 
             <div
               ref={scrollRef}
-              className="pp-scroll flex h-[430px] flex-1 flex-col gap-5 overflow-y-auto bg-surface-2/40 px-6 py-6"
+              className="pp-scroll flex h-[430px] min-h-0 flex-1 flex-col gap-5 overflow-y-auto bg-surface-2/40 px-5 py-6 lg:h-auto lg:px-6"
             >
-              <p className="mx-auto rounded-full bg-surface-2 px-3.5 py-1.5 text-[11.5px] font-medium text-ink-3">
-                {active.title}
-              </p>
+              <div className="mx-auto flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-[12px] font-semibold text-ink-2">
+                <Sparkles size={12} className="shrink-0 text-primary" />
+                <span className="truncate">{active.title}</span>
+              </div>
               {active.messages.map((m, i) =>
                 m.from === 'teacher' ? (
-                  <div key={i} className="flex max-w-[78%] items-start gap-3">
+                  <div key={i} className="flex max-w-[88%] items-start gap-3 sm:max-w-[82%]">
                     <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tertiary-soft text-[11px] font-bold text-on-tertiary-soft">
                       {AI_COACH.initials}
                     </span>
-                    <div>
-                      <div className="rounded-2xl rounded-tl-md border border-line bg-surface px-4 py-3 text-[13.5px] leading-relaxed text-ink shadow-sm">
+                    <div className="min-w-0">
+                      <div className="rounded-2xl rounded-tl-md border border-line bg-surface px-4 py-3 text-[14px] leading-relaxed text-ink shadow-sm">
                         {m.text}
                       </div>
                       <p className="mt-1.5 pl-1 text-[11px] text-ink-3">{AI_COACH.name} · {m.time}</p>
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className="ml-auto flex max-w-[78%] flex-col items-end">
-                    <div className="rounded-2xl rounded-tr-md bg-primary px-4 py-3 text-[13.5px] leading-relaxed text-on-primary">
+                  <div key={i} className="ml-auto flex max-w-[88%] flex-col items-end sm:max-w-[82%]">
+                    <div className="rounded-2xl rounded-tr-md bg-primary px-4 py-3 text-[14px] leading-relaxed text-on-primary">
                       {m.text}
                     </div>
                     <p className="mt-1.5 pr-1 text-[11px] text-ink-3">You · {m.time}</p>
@@ -227,7 +236,7 @@ export default function Doubts() {
                 )
               )}
               {thinking && (
-                <div className="flex max-w-[78%] items-start gap-3">
+                <div className="flex max-w-[82%] items-start gap-3">
                   <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tertiary-soft text-[11px] font-bold text-on-tertiary-soft">
                     {AI_COACH.initials}
                   </span>
@@ -239,7 +248,8 @@ export default function Doubts() {
             </div>
 
             <form onSubmit={send} className="border-t border-line px-5 py-4">
-              <div className="mb-3 flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="mr-1 text-[12px] font-medium text-ink-3">Quick prompts</span>
                 {suggestions.map(s => (
                   <button
                     key={s}
@@ -255,11 +265,12 @@ export default function Doubts() {
                 ))}
               </div>
               {!hasKey(prefs.ai) && (
-                <p className="mb-3 text-[11.5px] text-ink-3">
+                <p className="mt-3 flex items-start gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[12px] leading-relaxed text-ink-2">
+                  <Info size={14} className="mt-0.5 shrink-0 text-primary" />
                   Add your AI key in Profile → AI settings to get live AI replies.
                 </p>
               )}
-              <div className="flex items-end gap-3">
+              <div className="mt-3 flex items-end gap-3">
                 <textarea
                   ref={inputRef}
                   value={text}
@@ -268,13 +279,13 @@ export default function Doubts() {
                   rows={1}
                   placeholder={`Type your ${active.subject.toLowerCase()} doubt…`}
                   aria-label="Type your doubt"
-                  className="pp-focus min-h-[48px] flex-1 resize-none rounded-2xl border border-line bg-surface-2 px-4 py-3 text-[13.5px] text-ink placeholder:text-ink-3"
+                  className="pp-focus min-h-[52px] flex-1 resize-none rounded-2xl border border-line bg-surface-2 px-4 py-3.5 text-[14px] text-ink placeholder:text-ink-3"
                 />
                 <button
                   type="submit"
                   disabled={!text.trim()}
                   aria-label="Send doubt"
-                  className="pp-focus grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                  className="pp-focus grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                 >
                   <Send size={18} />
                 </button>
