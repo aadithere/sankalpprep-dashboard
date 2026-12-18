@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   BookOpen,
@@ -23,6 +23,7 @@ import { useData } from '../dataContext';
 import { usePrefs } from '../prefs';
 import { daysUntil, getExamInfo } from '../lib/exams';
 import { useTheme } from '../theme';
+import BrandLogo from './BrandLogo';
 import CountUp from './CountUp';
 import PageSkeleton from './Skeleton';
 import { ProgressBar } from './ui';
@@ -74,16 +75,17 @@ function Sidebar() {
   const days = exam.announced ? daysUntil(exam.start) : null;
   return (
     <aside className="pp-scroll sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col overflow-y-auto border-r border-line bg-surface px-4 py-5 lg:flex">
-      <div className="flex items-center gap-3 px-2">
-        <span className="relative grid h-10 w-10 place-items-center rounded-[14px] bg-primary font-display text-[21px] font-extrabold text-on-primary">
-          S
-          <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-surface bg-secondary" />
-        </span>
-        <div>
+      <Link
+        to="/"
+        aria-label="SankalpPrep home"
+        className="pp-focus group flex items-center gap-3 rounded-2xl px-2 py-1.5 transition-colors hover:bg-surface-2"
+      >
+        <BrandLogo size={42} className="shrink-0 drop-shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5" />
+        <div className="min-w-0">
           <p className="font-display text-[19px] font-bold leading-none tracking-tight text-ink">SankalpPrep</p>
           <p className="mt-1 truncate text-[11.5px] font-medium text-ink-3">{trackLabel}</p>
         </div>
-      </div>
+      </Link>
 
       <p className="pp-eyebrow mb-2 mt-9 px-2">Workspace</p>
       <nav className="flex flex-col gap-1">
@@ -197,7 +199,13 @@ function Topbar({ theme, toggleTheme }) {
       style={{ background: 'color-mix(in srgb, var(--bg) 80%, transparent)' }}
     >
       <div className="mr-auto flex min-w-0 items-center gap-2 text-[13.5px]">
-        <span className="hidden text-ink-3 sm:inline">SankalpPrep</span>
+        <Link
+          to="/"
+          aria-label="SankalpPrep home"
+          className="pp-focus hidden rounded-md text-ink-3 transition-colors hover:text-primary sm:inline"
+        >
+          SankalpPrep
+        </Link>
         <ChevronRight size={14} className="hidden text-ink-3 sm:inline" />
         <span className="truncate font-semibold text-ink">{title}</span>
       </div>
@@ -280,15 +288,19 @@ function Topbar({ theme, toggleTheme }) {
           </div>
         )}
 
-        <div className="ml-1 hidden items-center gap-2.5 border-l border-line pl-4 xl:flex">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-[12.5px] font-bold text-on-primary-soft">
+        <Link
+          to="/profile"
+          aria-label="Open profile"
+          className="pp-focus ml-1 flex items-center gap-2.5 rounded-full border-l border-line py-1 pl-4 pr-1 transition-colors hover:text-primary"
+        >
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-soft text-[12.5px] font-bold text-on-primary-soft">
             {displayInitials}
           </span>
-          <div className="leading-tight">
-            <p className="text-[13px] font-semibold text-ink">{displayName}</p>
-            <p className="text-[11px] text-ink-3">{trackLabel}</p>
-          </div>
-        </div>
+          <span className="hidden leading-tight xl:block">
+            <span className="block text-[13px] font-semibold text-ink">{displayName}</span>
+            <span className="block text-[11px] text-ink-3">{trackLabel}</span>
+          </span>
+        </Link>
       </div>
     </header>
   );

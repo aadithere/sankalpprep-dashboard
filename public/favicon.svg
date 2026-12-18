@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a7dff"/>
+      <stop offset="55%" stop-color="#2455e6"/>
+      <stop offset="100%" stop-color="#122d8c"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a9c2ff"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="55%" stop-color="#ffa51f"/>
+      <stop offset="100%" stop-color="#ff6a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#bg)"/>
+  <circle cx="24" cy="19" r="15" fill="#ffb020" opacity="0.26"/>
+  <path d="M10.5 8.5 l1.3 3 3 1.3 -3 1.3 -1.3 3 -1.3 -3 -3 -1.3 3 -1.3 z" fill="#ffd76a"/>
+  <circle cx="38.5" cy="11" r="1.3" fill="#ffd76a"/>
+  <path d="M11 26.5 C11 35.4 17.2 41 24 41 C30.8 41 37 35.4 37 26.5 Z" fill="url(#bowl)"/>
+  <ellipse cx="24" cy="26.5" rx="13" ry="3.6" fill="#eef4ff"/>
+  <ellipse cx="24" cy="26.6" rx="10.4" ry="2.4" fill="#1b3aa8" opacity="0.35"/>
+  <rect x="22.7" y="22.8" width="2.6" height="5.2" rx="1.3" fill="#162137"/>
+  <path d="M24 5.5 C28.2 11.6 31 16.4 28.8 21 C27.7 23.3 25.9 24.4 24 24.4 C22.1 24.4 20.3 23.3 19.2 21 C17 16.4 19.8 11.6 24 5.5 Z" fill="url(#flame)"/>
+  <path d="M24 13.5 C26.1 16.5 27.2 19.3 25.9 21.9 C25.2 23.2 24.5 23.8 24 23.8 C23.5 23.8 22.8 23.2 22.1 21.9 C20.8 19.3 21.9 16.5 24 13.5 Z" fill="#fff4c9"/>
+</svg>
