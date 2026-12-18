@@ -285,7 +285,9 @@ export default function Explore() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge tone={t.pattern === 'NEET' ? 'secondary' : 'primary'}>{t.pattern}</Badge>
-                          <span className="text-[12px] font-medium text-ink-3">{t.extra}</span>
+                          <span className="text-[12px] font-medium text-ink-3">
+                            {String(t.extra || '').replace(/Expert Faculty|Active Faculty|Faculty/g, 'AI Powered')}
+                          </span>
                         </div>
                         <h3 className="mt-2 text-[16px] font-bold leading-snug text-ink group-hover:text-primary">
                           {t.title}

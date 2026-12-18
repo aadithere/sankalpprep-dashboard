@@ -7,6 +7,7 @@ import {
   Check,
   ChevronRight,
   Compass,
+  GraduationCap,
   MessageCircle,
   Moon,
   Search,
@@ -15,6 +16,7 @@ import {
   UserRound
 } from 'lucide-react';
 import { useData } from '../dataContext';
+import { usePrefs } from '../prefs';
 import { useTheme } from '../theme';
 import CountUp from './CountUp';
 import PageSkeleton from './Skeleton';
@@ -22,6 +24,7 @@ import { ProgressBar } from './ui';
 
 const NAV = [
   { to: '/study', label: 'Study', icon: BookOpen },
+  { to: '/foundation', label: 'Foundation', icon: GraduationCap },
   { to: '/progress', label: 'Progress', icon: TrendingUp },
   { to: '/explore', label: 'Explore', icon: Compass },
   { to: '/doubts', label: 'Doubts', icon: MessageCircle },
@@ -30,6 +33,7 @@ const NAV = [
 
 const TITLES = {
   '/study': 'Study',
+  '/foundation': 'Foundation Classes',
   '/progress': 'Progress',
   '/explore': 'Explore',
   '/doubts': 'Doubts',
@@ -40,7 +44,7 @@ const TITLES = {
 
 const NOTIFICATIONS = [
   { title: 'NEET Grand Test 04 starts at 6 PM', meta: 'Live today', dot: 'bg-primary' },
-  { title: 'Dr. Meera Nair replied to your doubt', meta: 'Ray optics · 2 h ago', dot: 'bg-tertiary' },
+  { title: 'Sankalp AI answered your doubt', meta: 'Ray optics · 2 h ago', dot: 'bg-tertiary' },
   { title: 'Mock Test 09 result is out — 540/720', meta: 'Sunday, 13 Dec', dot: 'bg-secondary' }
 ];
 
@@ -58,7 +62,9 @@ function daysToNeet() {
 
 function Sidebar() {
   const { data } = useData();
+  const { prefs } = usePrefs();
   const { student } = data;
+  const trackLabel = prefs.track || 'NEET · JEE 2027';
   return (
     <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 flex-col border-r border-line bg-surface px-4 py-5 lg:flex">
       <div className="flex items-center gap-3 px-2">
@@ -68,7 +74,7 @@ function Sidebar() {
         </span>
         <div>
           <p className="font-display text-[19px] font-bold leading-none tracking-tight text-ink">SankalpPrep</p>
-          <p className="mt-1 text-[11.5px] font-medium text-ink-3">NEET · JEE 2027</p>
+          <p className="mt-1 truncate text-[11.5px] font-medium text-ink-3">{trackLabel}</p>
         </div>
       </div>
 
@@ -114,7 +120,7 @@ function Sidebar() {
         </div>
         <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[12px] text-ink-2">
           <Check size={14} className="text-success" />
-          Mentor assigned · Dr. Meera Nair
+          AI mentor · Sankalp AI · 24×7
         </div>
       </div>
     </aside>
@@ -123,7 +129,18 @@ function Sidebar() {
 
 function Topbar({ theme, toggleTheme }) {
   const { data } = useData();
+  const { prefs } = usePrefs();
   const { student } = data;
+  const displayName = prefs.name || student.name;
+  const displayInitials =
+    displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(p => p[0])
+      .join('')
+      .toUpperCase() || student.initials;
+  const trackLabel = prefs.track || 'NEET · JEE 2027';
   const navigate = useNavigate();
   const location = useLocation();
   const [q, setQ] = useState('');
@@ -236,11 +253,11 @@ function Topbar({ theme, toggleTheme }) {
 
         <div className="ml-1 hidden items-center gap-2.5 border-l border-line pl-4 xl:flex">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-[12.5px] font-bold text-on-primary-soft">
-            {student.initials}
+            {displayInitials}
           </span>
           <div className="leading-tight">
-            <p className="text-[13px] font-semibold text-ink">{student.name}</p>
-            <p className="text-[11px] text-ink-3">NEET · JEE 2027</p>
+            <p className="text-[13px] font-semibold text-ink">{displayName}</p>
+            <p className="text-[11px] text-ink-3">{trackLabel}</p>
           </div>
         </div>
       </div>

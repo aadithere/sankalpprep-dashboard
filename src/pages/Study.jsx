@@ -178,7 +178,7 @@ export default function Study() {
           <Card className="p-6">
             <SectionHead
               title="Daily Practice Problems"
-              desc="Handpicked by faculty · new set every day at 4 PM"
+              desc="Auto-picked by Sankalp AI · new set every day at 4 PM"
             />
             <div className="mb-3 flex flex-wrap gap-2">
               {study.highYield.subjects.map(s => (
@@ -287,7 +287,7 @@ export default function Study() {
               </IconTile>
               <h3 className="mt-4 text-[17px] font-bold text-ink">Stuck on a concept?</h3>
               <p className="mt-1.5 max-w-[260px] text-[13px] text-ink-2">
-                Ask your doubt and a faculty mentor replies in about 10 minutes.
+                Ask your doubt and Sankalp AI replies in seconds, 24×7.
               </p>
               <button
                 type="button"

@@ -314,6 +314,29 @@ export default function PageSkeleton({ path }) {
         </div>
       </>
     );
+  } else if (path.startsWith('/foundation')) {
+    body = (
+      <>
+        <HeaderSkeleton />
+        <S className="h-[260px] rounded-[26px]" />
+        <S className="mb-4 mt-10 h-5 w-52" />
+        <div className="mb-5 flex gap-2">
+          {[0, 1, 2, 3, 4].map(i => (
+            <S key={i} className="h-8 w-24 rounded-full" />
+          ))}
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map(i => (
+            <CardSkeleton key={i}>
+              <S className="h-6 w-24 rounded-full" />
+              <S className="mt-4 h-4 w-4/5" />
+              <S className="mt-2 h-3 w-3/5" />
+              <S className="mt-8 h-9 w-32 rounded-full" />
+            </CardSkeleton>
+          ))}
+        </div>
+      </>
+    );
   } else {
     body = (
       <>

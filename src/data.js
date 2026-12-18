@@ -8,7 +8,7 @@ export const student = {
   language: 'English and Hindi Bilingual',
   scholarshipTier: 'Full Tuition Waiver for Economically Disadvantaged Scholars',
   cohort: '1,240 Enrolled Students Batch',
-  mentor: 'Active Expert Faculty Assigned',
+  mentor: 'Sankalp AI · Available 24×7',
   rollNo: 'SP-2027-04182',
   validTill: '31 March 2027'
 };
@@ -165,13 +165,13 @@ export const explore = {
   ],
   tests: [
     { id: 'test-1', title: 'All India NEET Grand Mock Test 14', subtitle: 'Full Syllabus 720 Marks Exam Simulator', meta: '200 Questions · 3 Hours', extra: '540 Avg Score', pattern: 'NEET' },
-    { id: 'test-2', title: 'JEE Main Full Length CBT Mock 08', subtitle: 'Physics, Chemistry & Mathematics', meta: '90 Questions · 3 Hours', extra: 'Active Faculty', pattern: 'JEE' },
+    { id: 'test-2', title: 'JEE Main Full Length CBT Mock 08', subtitle: 'Physics, Chemistry & Mathematics', meta: '90 Questions · 3 Hours', extra: 'AI Powered', pattern: 'JEE' },
     { id: 'test-3', title: 'Physics Chapterwise Sprint Test: Mechanics', subtitle: 'Targeted Practice for SankalpPrep Aspirants', meta: '45 Questions · 1 Hour', extra: '18 Day Streak', pattern: 'JEE' },
     { id: 'test-4', title: 'Chemistry Inorganic Rapid Fire Quiz', subtitle: 'Block Chemistry Special Test', meta: '50 Questions · 45 Mins', extra: '74% Syllabus', pattern: 'NEET' },
-    { id: 'test-5', title: 'Biology Unit Test: Human Physiology', subtitle: 'NCERT Line-by-Line Question Series', meta: '90 Questions · 90 Mins', extra: 'Active Faculty', pattern: 'NEET' },
+    { id: 'test-5', title: 'Biology Unit Test: Human Physiology', subtitle: 'NCERT Line-by-Line Question Series', meta: '90 Questions · 90 Mins', extra: 'AI Powered', pattern: 'NEET' },
     { id: 'test-6', title: 'Mathematics Calculus Mastery Test', subtitle: 'Limits, Continuity & Differentiability', meta: '30 Questions · 1 Hour', extra: 'JEE Advanced', pattern: 'JEE' },
     { id: 'test-7', title: 'NEET Previous Year Paper 2025 Solved', subtitle: 'Official NTA Question Paper with Solutions', meta: '200 Questions · 3 Hours', extra: 'Video Explanations', pattern: 'NEET' },
-    { id: 'test-8', title: 'JEE Advanced Paper 1 Mock Simulation', subtitle: 'Multi-Correct & Numerical Grid Questions', meta: '54 Questions · 3 Hours', extra: 'Expert Faculty', pattern: 'JEE' }
+    { id: 'test-8', title: 'JEE Advanced Paper 1 Mock Simulation', subtitle: 'Multi-Correct & Numerical Grid Questions', meta: '54 Questions · 3 Hours', extra: 'AI Powered', pattern: 'JEE' }
   ]
 };
 
@@ -259,7 +259,7 @@ export const doubts = {
       ]
     }
   ],
-  mentor: { name: 'Dr. Meera Nair', role: 'Faculty Mentor · Physics', initials: 'MN' }
+  mentor: { name: 'Sankalp AI', role: 'AI Doubt Coach · 24×7', initials: 'AI' }
 };
 
 export const testHistory = {

@@ -2,18 +2,24 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Headphones, Send, Sparkles } from 'lucide-react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import { useData } from '../dataContext';
+import { usePrefs } from '../prefs';
+import { aiChat, hasKey } from '../lib/ai';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Badge, Card, PageHeader } from '../components/ui';
 
 const subjectTone = { Physics: 'primary', Chemistry: 'tertiary', Mathematics: 'secondary' };
 const suggestions = ['Explain with a diagram', 'Give a similar question', 'Share module notes'];
 
+const AI_COACH = { name: 'Sankalp AI', role: 'AI Doubt Coach · Replies in seconds', initials: 'AI' };
+
 export default function Doubts() {
   const { data } = useData();
+  const { prefs } = usePrefs();
   const { doubts } = data;
   const [threads, setThreads] = useState(doubts.threads);
   const [activeId, setActiveId] = useState(doubts.threads[0].id);
   const [text, setText] = useState('');
+  const [thinking, setThinking] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -53,6 +59,61 @@ export default function Doubts() {
     );
     setText('');
     inputRef.current?.focus();
+
+    if (!hasKey(prefs.ai)) return;
+
+    // Live AI reply from Sankalp AI.
+    setThinking(true);
+    try {
+      const history = [...active.messages, { from: 'student', text: value }]
+        .slice(-6)
+        .map(m => `${m.from === 'student' ? 'Student' : 'Sankalp AI'}: ${m.text}`)
+        .join('\n');
+      const reply = await aiChat(prefs.ai, {
+        system:
+          'You are Sankalp AI, a patient tutor for Indian CBSE students. Answer in simple English. Keep it short: 2 to 5 sentences. If useful, give one example.',
+        maxTokens: 300,
+        prompt: `Subject: ${active.subject}\nTopic: ${active.title}\n\nConversation:\n${history}\n\nAnswer the student.`
+      });
+      const replyText = reply.trim();
+      let replyAt = new Date().toISOString();
+      if (isSupabaseConfigured && supabase) {
+        const { data: row, error } = await supabase
+          .from('doubt_messages')
+          .insert({ doubt_id: active.id, sender: 'teacher', body: replyText })
+          .select()
+          .single();
+        if (!error && row) replyAt = row.created_at;
+      }
+      const replyTime = new Date(replyAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      setThreads(prev =>
+        prev.map(t =>
+          t.id === active.id
+            ? { ...t, time: 'Just now', messages: [...t.messages, { from: 'teacher', text: replyText, time: replyTime }] }
+            : t
+        )
+      );
+    } catch (err) {
+      setThreads(prev =>
+        prev.map(t =>
+          t.id === active.id
+            ? {
+                ...t,
+                messages: [
+                  ...t.messages,
+                  {
+                    from: 'teacher',
+                    text: `Sankalp AI could not reply: ${err?.message || 'AI request failed'}. Check the key in Profile → AI settings.`,
+                    time: time
+                  }
+                ]
+              }
+            : t
+        )
+      );
+    } finally {
+      setThinking(false);
+    }
   };
 
   const onKeyDown = e => {
@@ -68,7 +129,7 @@ export default function Doubts() {
         <PageHeader
           eyebrow="Ask & learn"
           title="Doubts"
-          desc="Ask any physics, chemistry, botany, zoology or maths doubt. A faculty mentor replies in about 10 minutes."
+          desc="Ask any doubt. Sankalp AI replies in seconds — 24×7, no staff, no waiting."
         />
       </AnimatedContent>
 
@@ -111,7 +172,7 @@ export default function Doubts() {
             </div>
             <div className="mt-auto flex items-center gap-2.5 border-t border-line-2 bg-surface-2 px-5 py-4 text-[12.5px] text-ink-2">
               <Headphones size={15} className="shrink-0 text-primary" />
-              Doubts are answered by active faculty, 7 AM – 11 PM.
+              Doubts are answered by Sankalp AI, 24×7.
             </div>
           </Card>
         </AnimatedContent>
@@ -119,12 +180,12 @@ export default function Doubts() {
         <AnimatedContent trigger="mount" distance={18} duration={0.6} delay={0.12} className="lg:col-span-8">
           <Card className="flex h-full flex-col overflow-hidden">
             <div className="flex flex-wrap items-center gap-3 border-b border-line px-6 py-4">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-primary font-display text-[14px] font-bold text-on-primary">
-                {doubts.mentor.initials}
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-primary font-display text-[13px] font-bold text-on-primary">
+                {AI_COACH.initials}
               </span>
               <div>
-                <p className="text-[14.5px] font-bold text-ink">{doubts.mentor.name}</p>
-                <p className="text-[12px] text-ink-3">{doubts.mentor.role}</p>
+                <p className="text-[14.5px] font-bold text-ink">{AI_COACH.name}</p>
+                <p className="text-[12px] text-ink-3">{AI_COACH.role}</p>
               </div>
               <div className="ml-auto flex items-center gap-2">
                 <Badge tone="success">
@@ -147,13 +208,13 @@ export default function Doubts() {
                 m.from === 'teacher' ? (
                   <div key={i} className="flex max-w-[78%] items-start gap-3">
                     <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tertiary-soft text-[11px] font-bold text-on-tertiary-soft">
-                      {doubts.mentor.initials}
+                      {AI_COACH.initials}
                     </span>
                     <div>
                       <div className="rounded-2xl rounded-tl-md border border-line bg-surface px-4 py-3 text-[13.5px] leading-relaxed text-ink shadow-sm">
                         {m.text}
                       </div>
-                      <p className="mt-1.5 pl-1 text-[11px] text-ink-3">{doubts.mentor.name} · {m.time}</p>
+                      <p className="mt-1.5 pl-1 text-[11px] text-ink-3">{AI_COACH.name} · {m.time}</p>
                     </div>
                   </div>
                 ) : (
@@ -164,6 +225,16 @@ export default function Doubts() {
                     <p className="mt-1.5 pr-1 text-[11px] text-ink-3">You · {m.time}</p>
                   </div>
                 )
+              )}
+              {thinking && (
+                <div className="flex max-w-[78%] items-start gap-3">
+                  <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tertiary-soft text-[11px] font-bold text-on-tertiary-soft">
+                    {AI_COACH.initials}
+                  </span>
+                  <div className="rounded-2xl rounded-tl-md border border-line bg-surface px-4 py-3 text-[13px] font-medium text-ink-3 shadow-sm">
+                    Sankalp AI is typing…
+                  </div>
+                </div>
               )}
             </div>
 
@@ -183,6 +254,11 @@ export default function Doubts() {
                   </button>
                 ))}
               </div>
+              {!hasKey(prefs.ai) && (
+                <p className="mb-3 text-[11.5px] text-ink-3">
+                  Add your AI key in Profile → AI settings to get live AI replies.
+                </p>
+              )}
               <div className="flex items-end gap-3">
                 <textarea
                   ref={inputRef}
