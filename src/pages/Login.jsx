@@ -61,6 +61,7 @@ export default function Login() {
   } = useAuth();
   const { prefs } = usePrefs();
   const [mode, setMode] = useState('signin');
+  const [animKey, setAnimKey] = useState(0);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -234,7 +235,18 @@ export default function Login() {
             </div>
           ) : (
             <>
-              <div className="mt-6 flex rounded-full bg-surface-2 p-1">
+              <div
+                className="relative mt-6 flex rounded-full bg-surface-2 p-1"
+                role="tablist"
+                aria-label="Sign in or create account"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pp-seg-pill"
+                  style={{ translate: mode === 'signup' ? '100% 0' : '0% 0' }}
+                >
+                  <span key={animKey} className={`pp-seg-pill-inner ${animKey ? 'is-squish' : ''}`} />
+                </span>
                 {[
                   { id: 'signin', label: 'Sign in' },
                   { id: 'signup', label: 'Create account' }
@@ -242,13 +254,16 @@ export default function Login() {
                   <button
                     key={t.id}
                     type="button"
+                    role="tab"
+                    aria-selected={mode === t.id}
                     onClick={() => {
+                      if (t.id === mode) return;
                       setMode(t.id);
+                      setAnimKey(k => k + 1);
                       setError('');
                     }}
-                    aria-pressed={mode === t.id}
-                    className={`pp-focus flex-1 rounded-full px-4 py-2 text-[13px] font-bold transition-colors ${
-                      mode === t.id ? 'bg-surface text-ink shadow-sm' : 'text-ink-2 hover:text-ink'
+                    className={`pp-focus relative z-10 flex-1 rounded-full px-4 py-2 text-[13px] font-bold transition-colors duration-200 ${
+                      mode === t.id ? 'text-ink' : 'text-ink-2 hover:text-ink'
                     }`}
                   >
                     {t.label}
