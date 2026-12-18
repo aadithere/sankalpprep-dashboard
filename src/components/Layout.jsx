@@ -11,6 +11,7 @@ import {
   Flame,
   GraduationCap,
   ListChecks,
+  LogOut,
   MessageCircle,
   Moon,
   Search,
@@ -19,6 +20,7 @@ import {
   Trophy,
   UserRound
 } from 'lucide-react';
+import { useAuth } from '../auth';
 import { useData } from '../dataContext';
 import { usePrefs } from '../prefs';
 import { daysUntil, getExamInfo } from '../lib/exams';
@@ -153,6 +155,7 @@ function Sidebar() {
 function Topbar({ theme, toggleTheme }) {
   const { data } = useData();
   const { prefs } = usePrefs();
+  const { guest, signOut, exitGuest } = useAuth();
   const { student } = data;
   const displayName = prefs.name || student.name;
   const displayInitials =
@@ -188,6 +191,12 @@ function Topbar({ theme, toggleTheme }) {
     const query = q.trim();
     navigate(query ? `/explore?q=${encodeURIComponent(query)}` : '/explore');
     setQ('');
+  };
+
+  const logOut = async () => {
+    if (guest) exitGuest();
+    else await signOut();
+    navigate('/login', { replace: true });
   };
 
   const iconBtn =
@@ -301,6 +310,10 @@ function Topbar({ theme, toggleTheme }) {
             <span className="block text-[11px] text-ink-3">{trackLabel}</span>
           </span>
         </Link>
+
+        <button type="button" onClick={logOut} aria-label="Log out" title="Log out" className={iconBtn}>
+          <LogOut size={17} />
+        </button>
       </div>
     </header>
   );
